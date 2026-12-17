@@ -167,7 +167,7 @@ test('l’A* à file de priorité donne le même coût optimal que Dijkstra', ()
         if (a === b) continue;
         const na = nodes.find(n => n.userData.id === a);
         const nb = nodes.find(n => n.userData.id === b);
-        paths.push(path('p' + i, a, b, geoDistance(na.getLatLng(), nb.getLatLng()).toFixed(2)));
+        paths.push(path('p' + i, a, b, geoDistance(na.getLatLng(), nb.getLatLng())));
     }
     install(nodes, paths);
 
