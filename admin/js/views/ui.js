@@ -47,6 +47,25 @@ import { changeMode } from '../main.js';
 import { formatKeywords } from '../../../shared/js/places.js';
 
 // ==========================================
+// AVERTISSEMENT NON BLOQUANT
+// ==========================================
+// Affiche un bandeau d'information en haut du panneau (schéma de cache
+// obsolète, par exemple), sans interrompre le travail en cours.
+export function showAdminNotice(message) {
+    let banner = document.getElementById('admin-notice');
+    if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'admin-notice';
+        banner.className = 'admin-notice';
+        document.getElementById('sidebar')?.prepend(banner);
+    }
+    banner.textContent = message;
+    banner.classList.remove('hidden');
+    clearTimeout(banner._hideTimer);
+    banner._hideTimer = setTimeout(() => banner.classList.add('hidden'), 8000);
+}
+
+// ==========================================
 // GESTION INTERFACE
 // ==========================================
 
