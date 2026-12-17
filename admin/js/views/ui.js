@@ -147,6 +147,9 @@ export function clearNodeForm() {
     document.getElementById('node-category').value = "";
     document.getElementById('node-keywords').value = "";
     document.getElementById('node-coords').value = "";
+    // Le panneau d'édition est refermé lui aussi, pour ne pas laisser un
+    // formulaire vide affiché après une désélection.
+    document.getElementById('panel-node').classList.add('hidden');
 }
 
 // Remplit le menu des catégories de lieux à partir de la configuration partagée
