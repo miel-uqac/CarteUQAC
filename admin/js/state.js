@@ -56,4 +56,6 @@ export function resetState() {
     state.paths = [];
     state.selectedNode = null;
     state.selectedPath = null;
+    state.pathStartNode = null;
+    state.currentFloor = "0";
 }
