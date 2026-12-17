@@ -118,13 +118,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     // SAUVEGARDE AUTO + VISUEL : Quand on change le type
+    // (un seul écouteur : sauvegarde de la donnée puis aperçu couleur)
     document.getElementById('node-type').addEventListener('change', () => {
         NodeCtrl.updateCurrentNode();
-    });
-    
-    // Changement type noeud -> preview couleur
-    document.getElementById('node-type').addEventListener('change', () => {
-        if(state.selectedNode) NodeCtrl.refreshNodeStyle(state.selectedNode, true); // true = keep selected border
+        if (state.selectedNode) NodeCtrl.refreshNodeStyle(state.selectedNode, true); // true = keep selected border
     });
 
     // SAUVEGARDE AUTO : Champs de lieu courant (case, catégorie, mots-clés)
