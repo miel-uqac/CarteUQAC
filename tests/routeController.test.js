@@ -138,3 +138,91 @@ test('un chemin non PMR est ignoré en mode PMR', () => {
     state.routePrefPmr = false;
     assert.ok(calculateRoute(nodes[0], nodes[1]));
 });
+
+// ---------------------------------------------------------------------------
+// 3. Optimalité de l'A* à file de priorité (MinHeap)
+// ---------------------------------------------------------------------------
+// Graphe mono-étage pseudo-aléatoire : le coût d'un chemin vaut sa distance
+// géographique, exactement ce que calcule l'heuristique. L'A* doit donc être
+// aussi bon qu'un Dijkstra, qui sert de référence indépendante.
+function geoDistance(a, b) {
+    const dx = (b.lng - a.lng) * 111320 * Math.cos((a.lat * Math.PI) / 180);
+    const dy = (b.lat - a.lat) * 110540;
+    return Math.hypot(dx, dy);
+}
+
+test('l’A* à file de priorité donne le même coût optimal que Dijkstra', () => {
+    // Générateur pseudo-aléatoire déterministe (LCG), pour un test reproductible.
+    let seed = 42;
+    const rand = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+
+    const nodes = [];
+    const paths = [];
+    for (let i = 0; i < 40; i++) {
+        nodes.push(node('n' + i, 'couloir', '1', 48.42 + rand() * 0.001, -71.052 + rand() * 0.001));
+    }
+    for (let i = 0; i < 120; i++) {
+        const a = 'n' + Math.floor(rand() * 40);
+        const b = 'n' + Math.floor(rand() * 40);
+        if (a === b) continue;
+        const na = nodes.find(n => n.userData.id === a);
+        const nb = nodes.find(n => n.userData.id === b);
+        paths.push(path('p' + i, a, b, geoDistance(na.getLatLng(), nb.getLatLng()).toFixed(2)));
+    }
+    install(nodes, paths);
+
+    // Dijkstra de référence, sur les mêmes distances géographiques.
+    const adjacency = new Map(nodes.map(n => [n.userData.id, []]));
+    for (const p of paths) {
+        const u = p.userData.startNode;
+        const v = p.userData.endNode;
+        const nu = nodes.find(n => n.userData.id === u).getLatLng();
+        const nv = nodes.find(n => n.userData.id === v).getLatLng();
+        const d = geoDistance(nu, nv);
+        adjacency.get(u).push([v, d]);
+        adjacency.get(v).push([u, d]);
+    }
+    const dijkstra = (start, end) => {
+        const dist = new Map(nodes.map(n => [n.userData.id, Infinity]));
+        const done = new Set();
+        dist.set(start, 0);
+        for (;;) {
+            let current = null;
+            let best = Infinity;
+            for (const [id, d] of dist) {
+                if (!done.has(id) && d < best) { best = d; current = id; }
+            }
+            if (current === null) break;
+            if (current === end) return dist.get(end);
+            done.add(current);
+            for (const [next, weight] of adjacency.get(current)) {
+                if (dist.get(current) + weight < dist.get(next)) {
+                    dist.set(next, dist.get(current) + weight);
+                }
+            }
+        }
+        return dist.get(end);
+    };
+
+    let checked = 0;
+    for (let t = 0; t < 20; t++) {
+        const start = nodes[Math.floor(rand() * 40)];
+        const end = nodes[Math.floor(rand() * 40)];
+        const expected = dijkstra(start.userData.id, end.userData.id);
+        const route = calculateRoute(start, end);
+        if (expected === Infinity) {
+            assert.equal(route, null, 'aucun chemin ne doit être trouvé quand le graphe est déconnecté');
+            continue;
+        }
+        assert.ok(route, 'un itinéraire doit exister');
+        let total = 0;
+        for (const p of route.paths) {
+            const a = nodes.find(n => n.userData.id === p.userData.startNode).getLatLng();
+            const b = nodes.find(n => n.userData.id === p.userData.endNode).getLatLng();
+            total += geoDistance(a, b);
+        }
+        assert.ok(Math.abs(total - expected) < 1e-6, `coût A* ${total} != Dijkstra ${expected}`);
+        checked++;
+    }
+    assert.ok(checked > 5, 'le test doit comparer plusieurs trajets');
+});
