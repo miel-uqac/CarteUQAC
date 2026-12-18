@@ -18,17 +18,24 @@
  * ====================================================================
  */
 
+// bounds : limites de déplacement ; null = carte libre (vue publique : la fiche basse
+// masque le bas de la carte, une limite empêchait de dégager une salle vers le haut)
 export function createMapInstance(opts, bounds, coords) {
     const map = L.map('map', {
         ...opts,
-        maxBounds: bounds
+        ...(bounds ? { maxBounds: bounds } : {})
     }).setView(coords, 17);
 
     // Fond de carte OSM commun
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxNativeZoom: 19,
         maxZoom: 22,
-        attribution: '© OpenStreetMap'
+        attribution: '© OpenStreetMap',
+        // Zoom continu (pincement, molette) : on ne demande pas de tuiles à chaque fraction de niveau,
+        // et on garde les tuiles voisines en mémoire pour éviter les trous gris pendant le chargement
+        updateWhenZooming: false,
+        updateInterval: 150,
+        keepBuffer: 4
     }).addTo(map);
 
     return map;

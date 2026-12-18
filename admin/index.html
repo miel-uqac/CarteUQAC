@@ -19,16 +19,7 @@
             </div>
 
             <div id="selector">
-                <select name="layers" id="sel-layer">
-                    <option value="0">Niveau 0</option>
-                    <option value="1">Niveau 1</option>
-                    <option value="2">Niveau 2</option>
-                    <option value="3">Niveau 3</option>
-                    <option value="4">Niveau 4</option>
-                    <option value="5">Niveau 5</option>
-                    <option value="6">Niveau 6</option>
-                    <option value="7">Niveau 7</option>
-                </select>
+                <select name="layers" id="sel-layer"></select> <!-- Select rempli par buildFloorSelector() -->
             </div>
 
             <div id="tools">
@@ -41,7 +32,7 @@
                 <div id="panel-view">
                     <div class="form-group">
                         <input type="text" id="search-room" placeholder="Rechercher un nœud...">
-                        <select id="search-type" style="margin-top: 5px;">
+                        <select id="search-type" class="mt-xs">
                             <option value="all">Tous les types</option>
                             <option value="salle">Salle</option>
                             <option value="couloir">Couloir</option>
@@ -55,10 +46,10 @@
 
                 <div id="panel-node" class="hidden">
                     <h3>Édition Nœud</h3>
-                    <div class="form-group"><label>ID</label><input type="text" id="node-id" disabled style="background:#eee;"></div>
-                    <div class="form-group"><label>Nom / Numéro</label><input type="text" id="node-name"></div>
+                    <div class="form-group"><label for="node-id">ID</label><input type="text" id="node-id" class="input-readonly" disabled></div>
+                    <div class="form-group"><label for="node-name">Nom / Numéro</label><input type="text" id="node-name"></div>
                     <div class="form-group">
-                        <label>Type</label>
+                        <label for="node-type">Type</label>
                         <select id="node-type">
                             <option value="salle">Salle</option>
                             <option value="couloir">Couloir</option>
@@ -71,18 +62,18 @@
                         <label><input type="checkbox" id="node-featured"> Lieu courant (affiché dans la liste du panel communauté)</label>
                     </div>
                     <div class="form-group">
-                        <label>Catégorie</label>
+                        <label for="node-category">Catégorie</label>
                         <select id="node-category"></select>
                     </div>
                     <div class="form-group">
-                        <label>Mots-clés (séparés par des virgules)</label>
+                        <label for="node-keywords">Mots-clés (séparés par des virgules)</label>
                         <input type="text" id="node-keywords" placeholder="manger, café, repas">
                     </div>
-                    <div class="form-group"><label>Coordonnées</label><input type="text" id="node-coords"></div>
+                    <div class="form-group"><label for="node-coords">Coordonnées</label><input type="text" id="node-coords"></div>
                     
                     <div class="form-group hidden" id="node-interfloor-container">
-                        <label>Chemins vers autres niveaux :</label>
-                        <div id="node-interfloor-list"></div>
+                        <span class="form-label" id="node-interfloor-label">Chemins vers autres niveaux :</span>
+                        <div id="node-interfloor-list" role="group" aria-labelledby="node-interfloor-label"></div>
                     </div>
 
                     <button class="btn-action btn-delete" id="btn-del-node">Supprimer ce nœud</button>
@@ -92,26 +83,26 @@
                     <h3>Édition Chemin</h3>
                     <p>Sélectionnez deux nœuds pour créer un lien.</p>
                     <div id="path-form" class="hidden">
-                        <div class="form-group"><label>ID Chemin</label><input type="text" id="path-id" disabled style="background:#eee;"></div>
-                        <div class="form-group"><label>Type</label>
+                        <div class="form-group"><label for="path-id">ID Chemin</label><input type="text" id="path-id" disabled style="background:#eee;"></div>
+                        <div class="form-group"><label for="path-type">Type</label>
                             <select id="path-type">
                                 <option value="indoor">Intérieur</option>
                                 <option value="outdoor">Extérieur</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Distance (m)</label>
-                            <div style="display:flex; gap:5px;">
+                            <label for="path-dist-manual">Distance (m)</label>
+                            <div class="form-row">
                                 <input type="text" id="path-dist-auto" disabled style="background:#eee;">
                                 <input type="text" id="path-dist-manual" placeholder="Override">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Nœud de départ (A)</label>
-                            <input type="text" id="path-node-a" readonly style="background:#eee; cursor:pointer;" title="Aller à ce nœud">
+                            <label for="path-node-a">Nœud de départ (A)</label>
+                            <input type="text" id="path-node-a" class="input-readonly input-lien" readonly title="Aller à ce nœud">
                         </div>
                         <div class="form-group">
-                            <label>Nœud d'arrivée (B)</label>
+                            <label for="path-node-b">Nœud d'arrivée (B)</label>
                             <input type="text" id="path-node-b" readonly style="background:#eee; cursor:pointer;" title="Aller à ce nœud">
                         </div>
                         <label><input type="checkbox" id="path-pmr"> Accessible PMR</label>
@@ -135,7 +126,7 @@
                 <button class="btn-action" id="btn-import">Importer</button>
                 <button class="btn-action" id="btn-load-repo" title="Recharger graph.json depuis le dépôt">Graphe du dépôt</button>
                 <button class="btn-action" id="btn-validate-graph">Valider le graphe</button>
-                <input type="file" id="import-file" style="display:none" accept=".json">
+                <input type="file" id="import-file" class="hidden" accept=".json">
             </div>
         </div>
 

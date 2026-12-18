@@ -342,6 +342,7 @@ export function generateItinerarySteps(route) {
                 steps.push({
                     text: `Avancer jusqu'à ${next.userData.name}`,
                     node: current,
+                    landmarkNode: next,
                     pathIndex: i,
                     angle: currentAngle
                 });

@@ -1,24 +1,17 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OùQAC? - Portail</title>
-    <link rel="stylesheet" href="style.css">
+    <title>OùQAC? - Carte du campus</title>
+    <!-- La racine ouvre directement la carte publique ; les liens ?depuis= / ?vers= sont conservés.
+         L'espace administrateur reste accessible directement à /admin/. -->
+    <meta http-equiv="refresh" content="0; url=./communaute/">
+    <script>
+        window.location.replace('./communaute/' + window.location.search + window.location.hash);
+    </script>
 </head>
 <body>
-    <div class="container">
-        <h1>Bienvenue sur OùQAC?</h1>
-        <p class="subtitle">Veuillez sélectionner votre espace</p>
-        
-        <div class="boutons-container">
-            <a href="./communaute/" class="btn btn-primaire">
-                Espace Communauté
-            </a>
-            <a href="./admin/" class="btn btn-secondaire">
-                Panel Admin
-            </a>
-        </div>
-    </div>
+    <p><a href="./communaute/">Ouvrir la carte du campus OùQAC</a></p>
 </body>
 </html>

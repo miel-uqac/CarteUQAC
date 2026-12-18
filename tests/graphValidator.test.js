@@ -275,10 +275,12 @@ test('les erreurs sont listées avant les avertissements', () => {
 // DONNÉES RÉELLES
 // ==========================================
 
-// Le graph.json actuel (plans RDC et étages 3-4 du pavillon P, PR #14) ne
-// contient aucune salle injoignable en mode PMR. Ce test vérifie l'absence
-// d'erreurs de structure (E1 à E7) et fige la liste des salles PMR
-// inaccessibles (vide) pour repérer toute régression.
+// Le graph.json actuel reprend le graphe de la PR #16 (Nicolas) et y ajoute
+// les éléments extérieurs de l'ancien graphe : sorties P1 et V1, rue, salles
+// V1-1010 et V1-1260 et 3 chemins extérieurs. Ce test
+// vérifie l'absence d'erreurs de structure (E1 à E7) et fige la liste des
+// salles PMR inaccessibles (V1-1010 et V1-1260, déjà connues avant la PR #14)
+// pour repérer toute régression.
 test('le graph.json du dépôt n\'a pas d\'erreur de structure', () => {
     const url = new URL('../graph/graph.json', import.meta.url);
     const data = JSON.parse(readFileSync(url, 'utf8'));
@@ -291,5 +293,5 @@ test('le graph.json du dépôt n\'a pas d\'erreur de structure', () => {
         .filter(i => i.code === 'SALLE_INACCESSIBLE_PMR')
         .map(i => data.nodes.find(n => n.id === i.nodeIds[0]).name)
         .sort();
-    assert.deepEqual(pmrRooms, []);
+    assert.deepEqual(pmrRooms, ['V1-1010', 'V1-1260']);
 });

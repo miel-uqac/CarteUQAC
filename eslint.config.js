@@ -24,7 +24,7 @@ export default [
 
     // Code du navigateur : modules ES + Leaflet chargé par balise <script> (variable globale L)
     {
-        files: ['admin/**/*.js', 'communaute/**/*.js', 'shared/**/*.js'],
+        files: ['admin/**/*.js', 'communaute/**/*.js', 'shared/**/*.js', 'tests-utilisateurs/**/*.js'],
         languageOptions: {
             ecmaVersion: 'latest',
             sourceType: 'module',
@@ -36,6 +36,10 @@ export default [
     {
         files: ['communaute/js/pwa.js'],
         languageOptions: { sourceType: 'script' }
+    },
+    {
+        files: ['communaute/precache.js'],
+        languageOptions: { sourceType: 'script', globals: { ...globals.serviceworker } }
     },
     {
         files: ['communaute/sw.js'],
@@ -55,9 +59,9 @@ export default [
         }
     },
 
-    // Ce fichier lui-même s'exécute sous Node
+    // Outils et configuration exécutés sous Node
     {
-        files: ['eslint.config.js'],
+        files: ['eslint.config.js', 'scripts/**/*.mjs'],
         languageOptions: { sourceType: 'module', globals: { ...globals.node } }
     }
 ];

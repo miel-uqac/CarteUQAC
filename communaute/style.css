@@ -1,652 +1,1783 @@
-/*------------------------*/
-/*------- Variables ------*/
-/*------------------------*/
+/*
+ * ====================================================================
+ * APPLICATION : OuQAC - Panel Communauté
+ * FICHIER : style.css
+ * RÔLE : Feuille de style complète de l'expérience mobile publique
+ * ====================================================================
+ */
+
 :root {
-    /* Couleurs principales */
-    --primary-color: #6b8915;
-    --primary-color-hover: #536b12;
-    --primary-black: #1a1a1a;
+    /* Identité OuQAC : vert UQAC + accents chauds pour l'action */
+    --accent: #5f7a12; /* 4,9:1 avec le texte blanc (WCAG AA) ; l'ancien #6b8915 n'atteignait que 4:1 */
+    --accent-dark: #556f10;
+    --accent-ink: #ffffff;
+    --accent-soft: #eef4d8;
 
-    /* Fonds */
-    --bg-main: #f3f4f6;
-    --bg-panel: #ffffff;
-    --bg-map: #e5e5e5;
+    --route: #f4792b;
+    --route-ink: #ffffff;
 
-    /* Textes */
-    --text-main: #111111;
-    --text-muted: #9ca3af;
-    --text-inverse: #ffffff;
+    --success: #2f8a3f;
+    --warning: #b8710c;
+    --danger: #c0392b;
 
-    /* Éléments UI & Ombres */
-    --border-color: #e5e7eb;
-    --handle-color: rgba(0, 0, 0, 0.15);
-    --shadow-soft: rgba(0, 0, 0, 0.1);
-    --shadow-strong: rgba(0, 0, 0, 0.2);
+    /* Textes et surfaces */
+    --ink: #11161f;
+    --ink-2: #3a4252;
+    --ink-3: #6c7382;
+    --paper: #ffffff;
+    --surface: #ffffff;
+    --inverse: #11161f; /* fond foncé constant (bulles, messages) : le texte dessus reste blanc */
+    --surface-glass: rgba(255,255,255,0.97);
+    --paper-2: #f3f4f8;
+    --paper-3: #e3e6ef;
+    --line: #dfe2ec;
+
+    --radius: 16px;
+    --radius-sm: 12px;
+    --radius-xs: 8px;
+    --shadow-1: 0 2px 10px rgba(16, 24, 40, 0.08);
+    --shadow-2: 0 10px 30px rgba(16, 24, 40, 0.14);
+
+    /* Hauteur visible réelle, tenue à jour par viewport.js (clavier compris) */
+    --vvh: 100dvh;
+    --vv-top: 0px;
+    --sheet-peek: 5rem;
+    --sheet-peek-flow: 10.75rem;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
 }
 
-/*------------------------*/
-/*---- Layout global -----*/
-/*------------------------*/
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after, dialog::backdrop {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+* { box-sizing: border-box; }
+
 html, body {
     margin: 0;
     padding: 0;
-    position: fixed; 
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    font-family: 'Roboto', sans-serif;
-    overflow: hidden; 
-    background-color: var(--bg-main);
+    width: 100%;
+    height: var(--vvh);
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #e9edf2; /* même teinte que la carte : jamais de bande blanche */
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    text-size-adjust: 100%;
+    /* Pas de zoom de page au double toucher ; le zoom de la carte reste géré par Leaflet */
+    touch-action: manipulation;
 }
 
-/* Suppression Overlay Bleu */
-* {
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+button, a, label, summary, select {
+    touch-action: manipulation;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
 
+h1, h2, h3, h4, p { margin: 0; }
+
+/* ==========================================================================
+   Carte Leaflet
+   ========================================================================== */
+
+/* L'application occupe exactement la zone visible : la fiche reste au-dessus du clavier */
 #app {
-    position: absolute;
-    top: 0;
+    position: fixed;
     left: 0;
     right: 0;
-    bottom: 0;
-}
-
-/*------------------------*/
-/*--------- Carte --------*/
-/*------------------------*/
-#map {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
-    background-color: var(--bg-map);
-    transform-origin: center center;
-    transition: transform 0.5s ease-in-out;
-}
-
-.leaflet-control-zoom {
-    display: none;
-}
-
-/*------------------------*/
-/*--- Interface Mobile ---*/
-/*------------------------*/
-
-#ui-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1000; 
-    pointer-events: none; 
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end; 
-}
-
-/* Conteneur des contrôles du bas */
-#bottom-controls {
-    padding: 15px 20px calc(20px + env(safe-area-inset-bottom)) 20px; 
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-/* --- Boutons Flottants --- */
-.floating-buttons {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-}
-
-.btn-icon {
-    pointer-events: auto;
-    background-color: var(--primary-color);
-    color: var(--text-inverse);
-    border: none;
-    border-radius: 12px;
-    width: 50px;
-    height: 50px;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 6px var(--shadow-soft);
-    cursor: pointer;
-    transition: transform 0.1s, background-color 0.2s;
-}
-
-.btn-icon:active {
-    transform: scale(0.95);
-    background-color: var(--primary-color-hover);
-}
-
-/* --- Overlay étages --- */
-.layer-menu-container {
-    position: relative;
-    width: 50px;
-    height: 50px;
-}
-
-#floor-menu {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 50px;
-    background-color: var(--primary-color);
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    max-height: 200px; 
-    box-shadow: 0 4px 6px var(--shadow-soft);
-    pointer-events: auto;
-    z-index: 10;
-    scrollbar-width: none;
-}
-#floor-menu::-webkit-scrollbar {
-    display: none;
-}
-
-.floor-btn {
-    background: transparent;
-    color: var(--text-inverse);
-    border: none;
-    width: 100%;
-    height: 50px;
-    flex-shrink: 0;
-    font-size: 1.1rem;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.floor-btn:not(:last-child) { border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
-.floor-btn.active, .floor-btn:active {
-    background-color: var(--primary-color-hover);
-}
-
-/* --- Barres de Recherche --- */
-.search-bar-container {
-    pointer-events: auto;
-    display: flex;
-    align-items: center;
-    background-color: var(--bg-panel);
-    border: 3px solid var(--primary-color);
-    border-radius: 30px;
-    padding: 5px 15px;
-    box-shadow: 0 4px 10px var(--shadow-soft);
-}
-
-.search-icon {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-    margin-right: 10px;
-}
-
-.search-bar-container input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 10px 0;
-    font-size: 1.1rem;
-    color: var(--text-main);
-    outline: none;
-    width: 100%;
-}
-
-.search-bar-container input::placeholder {
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
-.btn-mic {
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    font-size: 1.2rem;
-    cursor: pointer;
-    padding: 5px;
-}
-
-.text-primary {
-    color: var(--primary-color) !important;
-}
-
-/* --- OVERLAYS GÉNÉRIQUES --- */
-#search-overlay, #route-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    box-sizing: border-box;
-    background-color: var(--bg-panel);
-    border-top: 3px solid var(--primary-color);
-    border-left: 3px solid var(--primary-color);
-    border-right: 3px solid var(--primary-color);
-    border-radius: 30px 30px 0 0;
-    padding: 10px 20px 20px 20px;
-    display: flex;
-    flex-direction: column;
-    z-index: 2000;
-    pointer-events: auto;
-    box-shadow: 0 -5px 15px var(--shadow-strong);
-    transition: transform 0.2s ease-out;
-}
-
-#search-overlay {
-    height: 75vh;
-}
-
-.drag-handle {
-    width: 45px;
-    height: 6px;
-    background-color: var(--handle-color);
-    border-radius: 3px;
-    margin: 0 auto 15px auto;
-}
-
-.btn-close-overlay {
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    border: none;
-    border-radius: 50%;
-    width: 35px;
-    height: 35px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-/* --- Overlay de Recherche --- */
-.search-overlay-header {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.search-overlay-header .search-bar-container {
-    flex: 1;
-    background-color: var(--bg-main);
-    border: 2px solid var(--primary-color);
-    box-shadow: none;
-}
-
-.search-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+    top: var(--vv-top);
+    height: var(--vvh);
     overflow: hidden;
 }
 
-#common-places, #search-results {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
+#map {
+    position: absolute;
+    inset: 0;
+    background: #e9edf2;
+    transition: filter 0.2s ease;
 }
 
-.search-section-title {
-    color: var(--primary-color);
-    margin: 0 0 10px 5px;
-    font-size: 1.1rem;
-}
+.leaflet-pane,
+.leaflet-top,
+.leaflet-bottom { z-index: 400; }
 
-.location-list {
-    background-color: var(--bg-main);
-    border-radius: 20px;
-    padding: 5px 20px;
-    overflow-y: auto;
-    flex: 1; 
-    box-sizing: border-box;
-}
+.ouqac-icon { background: transparent; border: none; }
 
-.location-item {
-    padding: 15px 0;
-    border-bottom: 1px solid var(--border-color);
-    font-size: 1.05rem;
-    font-weight: bold;
-    color: var(--text-main);
+/* Numéros des salles sur le plan (roomLabels.js) : boutons touchables et atteignables au clavier */
+.room-label-icon { background: transparent; border: none; }
+.room-label {
+    display: inline-block;
+    transform: translate(-50%, -50%);
+    padding: 2px 6px;
+    background: #ffffff;
+    color: var(--ink);
+    border: 1.5px solid var(--accent-dark);
+    border-radius: 6px;
+    font: 600 0.72rem/1.25 system-ui, sans-serif;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     cursor: pointer;
 }
+.room-label-icon:hover .room-label,
+.room-label-icon:active .room-label { background: var(--accent-soft); }
 
-.location-item:last-child {
-    border-bottom: none;
+/* Lien d'évitement : premier arrêt de la touche Tab, visible seulement quand il a le focus */
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 5000;
+    padding: 10px 14px;
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transform: translateY(-200%);
 }
+.skip-link:focus { transform: none; }
 
-/* Lieux courants : de vrais boutons, avec l'apparence des lignes de liste */
-.place-button {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    border-bottom: 1px solid var(--border-color);
-    font-family: inherit;
-}
 
-.place-category {
-    font-weight: normal;
-    color: #888;
-}
+/* Repères du trajet : forme + pictogramme, pas seulement la couleur */
+.mk { rotate: calc(var(--map-rot, 0deg) * -1); transition: rotate var(--rot-time, 0.9s) cubic-bezier(0.45, 0, 0.25, 1); }
+.mk > i, .mk > b { display: flex; align-items: center; justify-content: center; }
 
-.location-empty {
-    padding: 15px 0;
-    margin: 0;
-    color: #888;
-}
-
-/* --- Overlay d'Itinéraire --- */
-.route-header {
+.pin-start, .pin-end, .pin-origin, .pin-transport {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
-    color: var(--primary-color);
-}
-
-.route-header h2 {
-    margin: 0;
-    font-size: 1.5rem;
-}
-
-.toggle-group {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.toggle-btn {
-    flex: 1;
-    background-color: var(--bg-main);
-    color: var(--text-muted);
-    border: none;
-    border-radius: 30px;
-    padding: 10px;
-    font-size: 1.5rem;
-    cursor: pointer;
-    display: flex;
     justify-content: center;
-    align-items: center;
-    transition: background-color 0.2s, color 0.2s;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+.pin-start { background: #2f8a3f; border-radius: 50%; }
+.pin-origin { background: #2c7be5; border-radius: 50%; }
+.pin-end { background: #11161f; border-radius: 0.6rem; }
+.pin-target, .pin-landmark { display: flex; align-items: center; justify-content: center; font-size: 2.4rem; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+.pin-target { color: var(--route); }
+.pin-target i, .pin-landmark i { -webkit-text-stroke: 3px #ffffff; paint-order: stroke fill; }
+.pin-landmark { color: #7a3db8; }
+.pin-transport { background: #ffffff; color: #11161f; border-color: #11161f; border-radius: 0.55rem; gap: 0.15rem; font-size: 0.8rem; }
+.pin-transport b { font-size: 0.7rem; }
+
+.pin-active { position: relative; }
+.active-arrow {
+    position: absolute;
+    inset: 0;
+    font-size: 1.3rem;
+    color: var(--route);
+    transition: transform var(--rot-time, 0.9s) cubic-bezier(0.45, 0, 0.25, 1);
+}
+.active-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 4px solid var(--route);
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 0 3px #ffffff;
+}
+.step-chip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.25rem);
+    transform: translateX(-50%);
+    background: var(--inverse);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-.toggle-btn.active {
-    background-color: var(--primary-color);
-    color: var(--text-inverse);
-    box-shadow: 0 4px 6px var(--shadow-soft);
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(244, 121, 43, 0.7), 0 2px 8px rgba(0,0,0,.35); }
+    70%  { box-shadow: 0 0 0 16px rgba(244, 121, 43, 0), 0 2px 8px rgba(0,0,0,.35); }
+    100% { box-shadow: 0 0 0 0 rgba(244, 121, 43, 0), 0 2px 8px rgba(0,0,0,.35); }
 }
 
-.route-inputs {
-    background-color: var(--bg-main);
-    border-radius: 15px;
-    padding: 5px 20px;
-    margin-bottom: 20px;
-}
+/* ==========================================================================
+   Barre du haut (pavillon + niveau)
+   ========================================================================== */
 
-.route-input-group {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 0;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.route-input-group:last-child {
-    border-bottom: none;
-}
-
-.route-input-group input {
-    border: none;
-    outline: none;
-    font-size: 1.1rem;
-    width: 100%;
-    background: transparent;
-    font-weight: bold;
-    color: var(--text-main);
-    cursor: pointer;
-}
-
-.route-input-group i {
-    font-size: 1.2rem;
-}
-
-.add-stop span {
-    font-weight: bold;
-    color: var(--text-main);
-    font-size: 1.05rem;
-}
-
-.btn-primary {
-    background-color: var(--primary-black);
-    color: var(--text-inverse);
-    border: none;
-    border-radius: 30px;
-    padding: 15px;
-    font-size: 1.5rem;
-    font-weight: 900;
-    cursor: pointer;
-    width: 100%;
-    box-shadow: 0 4px 10px rgba(107, 137, 21, 0.4);
-}
-
-/* --- OVERLAY NAVIGATION ACTIVE (GPS) --- */
-#active-route-ui {
+.top-bar {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    bottom: 0;
+    padding: calc(var(--safe-top) + 1.25rem) calc(var(--safe-right) + 0.75rem) 0 calc(var(--safe-left) + 0.75rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    z-index: 580;
     pointer-events: none;
+}
+
+.top-bar > * { pointer-events: auto; }
+.top-item { position: relative; min-width: 0; }
+
+.chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: 0.4rem 0.9rem;
+    background: var(--surface-glass);
+    border: none;
+    border-radius: 999px;
+    box-shadow: var(--shadow-1);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.chip-btn > span:not(.floor-chip-label) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip-btn > i:first-child { color: var(--accent); }
+.chip-btn strong { font-size: 1rem; color: var(--accent-dark); }
+.chip-caret { font-size: 0.7rem; color: var(--ink-3); }
+.floor-chip-label { color: var(--ink-3); font-weight: 500; }
+
+.pop-menu {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-2);
+    padding: 0.4rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: calc(15px + env(safe-area-inset-top)) 15px calc(15px + env(safe-area-inset-bottom)) 15px;
-    z-index: 1500;
+    gap: 0.1rem;
+    min-width: 12rem;
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(var(--vvh) - 7rem);
+    overflow-y: auto;
 }
+.pop-menu-right { left: auto; right: 0; }
 
-.route-instruction-card {
-    pointer-events: auto;
-    background-color: var(--primary-color);
-    border-radius: 20px;
-    padding: 15px;
+.menu-item {
     display: flex;
     align-items: center;
-    gap: 15px;
-    box-shadow: 0 5px 15px var(--shadow-strong);
-    color: var(--text-inverse);
-}
-
-.instruction-icon {
-    font-size: 2rem;
-    width: 40px;
-    text-align: center;
-    flex-shrink: 0;
-}
-
-.instruction-text {
-    flex: 1;
-}
-
-.instruction-text h3 {
-    margin: 0 0 5px 0;
-    font-size: 1.2rem;
-}
-
-.instruction-text p {
-    margin: 0;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-xs);
+    text-align: left;
+    width: 100%;
     font-size: 0.95rem;
-    opacity: 0.9;
+    color: var(--ink);
 }
-
-.btn-icon-small {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 35px;
-    height: 35px;
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+.menu-item:hover { background: var(--paper-2); }
+.menu-item:focus-visible { background: var(--paper-2); outline: 3px solid #1b5fd1; outline-offset: -3px; }
+.menu-item.is-active { background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
+.menu-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+    background: var(--paper-3);
+    color: var(--ink-2);
+    white-space: nowrap;
 }
+.menu-badge.is-guided { background: #e3f6ea; color: #1f6b2e; }
 
-.route-nav-controls {
-    pointer-events: auto;
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-}
+/* ==========================================================================
+   Chargement et erreurs
+   ========================================================================== */
 
-.btn-nav {
-    flex: 1;
-    background-color: var(--primary-color);
-    color: var(--text-inverse);
-    border: none;
-    border-radius: 30px;
-    padding: 15px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 10px var(--shadow-soft);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-}
-
-.btn-nav:disabled {
-    background-color: var(--bg-main);
-    color: var(--text-muted);
-    box-shadow: none;
-    cursor: not-allowed;
-}
-
-/*------------------------*/
-/*-------- Utility -------*/
-/*------------------------*/
-.hidden { display: none !important; }
-
-/*------------------------*/
-/*--- Chargement & Erreur -*/
-/*------------------------*/
-#loading-overlay {
+.loading-overlay {
     position: absolute;
     inset: 0;
-    z-index: 1500;
-    background-color: rgba(255, 255, 255, 0.85);
+    background: var(--surface-glass);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 15px;
-    color: var(--text-muted);
-    font-weight: 600;
+    gap: 16px;
+    z-index: 900;
+    color: var(--ink-2);
 }
 
 .loading-spinner {
-    width: 42px;
-    height: 42px;
-    border: 4px solid var(--bg-main);
-    border-top-color: var(--primary-color);
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--paper-3);
+    border-top-color: var(--accent);
     border-radius: 50%;
-    animation: loading-spin 0.8s linear infinite;
+    animation: spin 1s linear infinite;
 }
 
-@keyframes loading-spin {
-    to { transform: rotate(360deg); }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
 
-#data-error {
+.data-error {
     position: absolute;
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    z-index: 1600;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-2);
+    max-width: 320px;
+    text-align: center;
+    z-index: 950;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 10px;
-    background-color: #c0392b;
-    color: #fff;
-    padding: 12px 14px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    font-size: 0.9rem;
+    align-items: center;
 }
 
-#data-error i { font-size: 1.1rem; flex-shrink: 0; }
-#data-error span { flex: 1; }
 
-.btn-retry {
-    background-color: #fff;
-    color: #c0392b;
-    border: none;
-    border-radius: 20px;
-    padding: 7px 14px;
-    font-weight: bold;
-    cursor: pointer;
+.offline-status {
+    position: absolute;
+    top: calc(var(--safe-top) + 3.9rem);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background: var(--surface-glass);
+    border-radius: 999px;
+    box-shadow: var(--shadow-1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    z-index: 480;
+    max-width: calc(100% - 24px);
+}
+
+.offline-status.is-ready { color: var(--success); }
+.offline-status.is-error { color: var(--danger); }
+
+.offline-status-icon {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper-3);
+    display: inline-block;
     flex-shrink: 0;
 }
 
-/*------------------------*/
-/*--------- Toasts -------*/
-/*------------------------*/
-#toast-container {
+.offline-status.is-loading .offline-status-icon {
+    border: 2px solid var(--accent-soft);
+    border-top-color: var(--accent);
+    animation: spin 1s linear infinite;
+    background: transparent;
+}
+
+.offline-status.is-ready .offline-status-icon {
+    background: var(--success);
+}
+
+.offline-status.is-error .offline-status-icon {
+    background: var(--danger);
+}
+
+.offline-status-action {
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    color: inherit;
+}
+
+/* ==========================================================================
+   Fiche basse : en-tête fixe / liste défilante / actions fixes
+   Hauteurs calculées sur --vvh (zone réellement visible), jamais sur 100vh.
+   ========================================================================== */
+
+.sheet {
+    --sheet-max: calc(var(--vvh) - var(--safe-top) - 3.75rem);
     position: absolute;
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    z-index: 2000;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top-left-radius: 1.25rem;
+    border-top-right-radius: 1.25rem;
+    box-shadow: var(--shadow-2);
+    z-index: 600;
+    display: flex;
+    flex-direction: column;
+    transition: height 0.34s cubic-bezier(0.22, 0.7, 0.2, 1);
+    max-height: var(--sheet-max);
+    overflow: hidden;
+    padding-bottom: 0;
+}
+
+.sheet.sheet-peek { height: min(var(--sheet-peek), var(--sheet-max)); }
+.sheet[data-screen="place"].sheet-peek,
+.sheet[data-screen="origin"].sheet-peek,
+.sheet[data-screen="preview"].sheet-peek,
+.sheet[data-screen="guide"].sheet-peek,
+.sheet[data-screen="lost"].sheet-peek,
+.sheet[data-screen="arrived"].sheet-peek { height: min(var(--sheet-peek-flow), var(--sheet-max)); }
+.sheet.sheet-mid { height: min(calc(var(--vvh) * 0.56), var(--sheet-max)); }
+.sheet.sheet-full { height: var(--sheet-max); }
+
+/* Zone visible très basse (clavier ouvert, petit paysage) : la fiche prend tout l'espace */
+html[data-compact] .sheet { --sheet-max: calc(var(--vvh) - var(--safe-top) - 0.25rem); }
+
+.sheet.sheet-peek[data-screen="home"] .screen-scroll { display: none; }
+.sheet.sheet-peek[data-screen="home"] .screen { padding-bottom: max(0.5rem, calc(var(--safe-bottom) * 0.5)); }
+
+.sheet-grab {
+    flex: 0 0 auto;
+    touch-action: none;
+}
+
+.sheet-handle {
+    width: 100%;
+    min-height: 1.5rem;
+    background: transparent;
+    border: none;
+    padding: 0.5rem 0 0.25rem;
+    display: flex;
+    justify-content: center;
+}
+
+.sheet-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.sheet-handle-bar {
+    display: block;
+    width: 2.75rem;
+    height: 0.3rem;
+    border-radius: 999px;
+    background: var(--paper-3);
+}
+
+.sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0 calc(var(--safe-right) + 1rem) 0 calc(var(--safe-left) + 1rem);
+}
+
+.screen-head { flex: 0 0 auto; display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* Filtres de recherche par type (accueil) : une ligne qui défile horizontalement si l'écran est étroit */
+.search-filters { display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; padding: 3px; }
+.search-filters::-webkit-scrollbar { display: none; }
+.filter-chip {
+    flex: 0 0 auto; min-height: 2.25rem; padding: 0.3rem 0.6rem; border-radius: 999px;
+    border: 1.5px solid var(--line, #d6dae2); background: var(--surface, #ffffff); color: var(--ink-2);
+    font: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer;
+}
+.filter-chip:hover { background: var(--paper-2); }
+.filter-chip:active { background: var(--paper-3, #e3e7ee); }
+.filter-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.filter-chip:focus-visible { outline: 3px solid #1b5fd1; outline-offset: 2px; }
+/* Barre de recherche flottante (fiche réduite) : pas de filtres, ils reviennent quand la fiche s'ouvre */
+.sheet.sheet-peek[data-screen="home"] .search-filters { display: none; }
+
+/* Seule zone qui défile : la fiche, elle, ne bouge pas */
+.screen-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-bottom: 0.5rem;
+}
+
+.screen-foot {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    /* Les boutons descendent jusqu'au bas ; seule la moitié de la zone sûre (barre d'accueil) est réservée */
+    padding: 0.5rem 0 max(0.4rem, calc(var(--safe-bottom) * 0.5));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+}
+
+.screen-foot-row { flex-direction: row; }
+.screen-foot-row .btn { flex: 1 1 0; min-width: 0; }
+.screen-center { align-items: center; text-align: center; justify-content: center; }
+
+/* ==========================================================================
+   Recherche
+   ========================================================================== */
+
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper-2);
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+}
+
+.search-row:focus-within {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(107, 137, 21, 0.18);
+}
+
+.search-row i { color: var(--ink-3); }
+
+.search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: var(--ink);
+}
+
+.search-input::placeholder { color: var(--ink-3); }
+
+.search-clear {
+    background: var(--paper-3);
+    border: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-2);
+    font-size: 0.6875rem;
+}
+
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 -0.25rem;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    width: 100%;
+    color: var(--ink);
+}
+
+.result-item:hover,
+.result-item:focus-visible { background: var(--paper-2); outline: 3px solid #1b5fd1; outline-offset: -3px; }
+
+.result-item:active { background: var(--paper-3); }
+
+.result-icon {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 0.875rem;
+}
+
+.result-icon.is-wc { background: #e3f6ea; color: #2f8a3f; }
+.result-icon.is-featured { background: #fef0e0; color: var(--route); }
+.result-icon.is-entrance { background: #e2eaf8; color: #2c7be5; }
+
+.result-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.result-name {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.result-meta {
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.result-chev {
+    color: var(--ink-3);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.results-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    font-weight: 700;
+    padding: 0.5rem 0.75rem 0.15rem;
+}
+
+.results-title.is-sub { text-transform: none; letter-spacing: 0; font-weight: 600; padding-top: 0.25rem; }
+
+.results-empty {
+    padding: 14px;
+    color: var(--ink-3);
+    text-align: center;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    pointer-events: none;
+    align-items: center;
+}
+
+/* ==========================================================================
+   Fiche d'un lieu
+   ========================================================================== */
+
+.place-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.place-title h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.place-sub {
+    color: var(--ink-3);
+    font-size: 0.875rem;
+    margin-top: 4px;
+}
+
+.btn-circle {
+    background: var(--paper-2);
+    border: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-2);
+    flex-shrink: 0;
+}
+
+.place-meta {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+}
+
+.place-meta dt { color: var(--ink-3); }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    min-height: 3rem;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-primary:focus-visible { background: var(--accent-dark); outline: 3px solid #1b5fd1; outline-offset: 2px; }
+
+.btn-success {
+    background: var(--success);
+    color: #ffffff;
+}
+
+.btn-ghost {
+    background: var(--paper-2);
+    color: var(--ink);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible { background: var(--paper-3); outline: 3px solid #1b5fd1; outline-offset: 2px; }
+
+.btn-contextual {
+    background: #fff3e2;
+    color: var(--route);
+}
+
+.btn-wide { width: 100%; }
+
+.btn-text {
+    background: transparent;
+    border: none;
+    color: var(--accent-dark);
+    font-size: 0.95rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-back {
+    background: var(--paper-2);
+    border: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-2);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Départ
+   ========================================================================== */
+
+.origin-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 2px;
+}
+
+.origin-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.origin-hint {
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+    margin-top: 4px;
+}
+
+.section-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Aperçu
+   ========================================================================== */
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.preview-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.route-line {
+    background: var(--paper-2);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+}
+
+.route-point {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    min-height: 24px;
+}
+
+.route-point i { width: 18px; text-align: center; color: var(--accent); }
+.route-point:last-child i { color: var(--route); }
+
+.route-sep {
+    width: 2px;
+    height: 10px;
+    background: var(--paper-3);
+    margin-left: 8px;
+    border-radius: 999px;
+}
+
+.preview-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.stat-chip {
+    background: var(--paper-2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.stat-chip i { color: var(--accent-dark); }
+
+.toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 2px;
+    cursor: pointer;
+    color: var(--ink-2);
+}
+
+.toggle-row input {
+    width: 20px; height: 20px;
+    accent-color: var(--accent);
+}
+
+.toggle-label i { margin-right: 6px; color: var(--accent-dark); }
+
+.preview-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+}
+
+.preview-step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+}
+
+.preview-step .step-num {
+    min-width: 22px;
+    height: 22px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.pref-block { display: flex; flex-direction: column; gap: 0.15rem; }
+.pref-note { font-size: 0.8rem; color: var(--ink-3); padding-left: 2rem; }
+
+.floor-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.floor-btn {
+    min-height: 2.5rem;
+    min-width: 3.25rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.floor-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+.floor-btn.is-step::after { content: " \2022"; color: var(--route); }
+.viewing-note { font-size: 0.85rem; color: var(--ink-2); background: var(--paper-2); border-radius: var(--radius-xs); padding: 0.5rem 0.75rem; }
+
+.lost-card { display: flex; gap: 0.9rem; align-items: center; padding: 0.9rem; background: #7a3db8; color: #ffffff; border-radius: var(--radius); }
+.lost-note { font-size: 0.9rem; color: var(--ink-2); }
+
+.preview-error {
+    background: #fff4e5;
+    color: var(--warning);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   Guidage
+   ========================================================================== */
+
+.guide-card {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: var(--radius);
+}
+
+.guide-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.375rem;
+    flex-shrink: 0;
+}
+
+.guide-progress {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.6875rem;
+    opacity: 0.85;
+    font-weight: 600;
+}
+
+.guide-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.guide-detail {
+    margin-top: 2px;
+    opacity: 0.9;
+    font-size: 0.875rem;
+}
+
+.guide-context {
+    display: flex;
+    justify-content: center;
+}
+
+.guide-context .btn-contextual { width: 100%; }
+
+
+.guide-secondary {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Arrivée
+   ========================================================================== */
+
+
+.arrived-check {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--success);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+}
+
+.screen-arrived h2 { font-size: 1.375rem; font-weight: 700; }
+.screen-arrived p { color: var(--ink-3); font-size: 1rem; }
+
+/* ==========================================================================
+   Bannière de reprise
+   ========================================================================== */
+
+.resume-banner {
+    position: absolute;
+    left: calc(var(--safe-left) + 12px);
+    right: calc(var(--safe-right) + 12px);
+    bottom: calc(var(--safe-bottom) + var(--sheet-peek) + 0.75rem);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-2);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 650;
+    flex-wrap: wrap;
+}
+
+.resume-banner > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.resume-banner strong { font-size: 0.8125rem; color: var(--ink); }
+.resume-banner span { color: var(--ink-3); font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.resume-actions { display: flex; gap: 8px; }
+
+.install-banner span { white-space: normal; }
+.install-steps { margin: 0.25rem 0 0.75rem; padding-left: 1.25rem; color: var(--ink-2, var(--ink)); font-size: 0.9375rem; }
+.install-steps li { margin-bottom: 0.35rem; }
+
+.resume-actions .btn { padding: 10px 14px; font-size: 0.875rem; min-height: 40px; }
+
+/* ==========================================================================
+   Messages et toasts
+   ========================================================================== */
+
+.app-message {
+    position: absolute;
+    top: calc(var(--safe-top) + 5.35rem);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--inverse);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    z-index: 950;
+    font-size: 0.875rem;
+    max-width: calc(100% - 32px);
+    text-align: center;
+}
+
+.toast-container {
+    position: absolute;
+    bottom: calc(var(--safe-bottom) + var(--sheet-peek) + 1rem);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 950;
+    max-width: calc(100% - 32px);
+    width: max-content;
 }
 
 .toast {
-    background-color: rgba(44, 62, 80, 0.95);
-    color: #fff;
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    background: var(--inverse);
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 0.875rem;
     opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    text-align: center;
 }
 
-.toast.visible {
-    opacity: 1;
-    transform: translateY(0);
+.toast.visible { opacity: 1; transform: translateY(0); }
+
+.toast.toast-warning { background: var(--warning); }
+.toast.toast-error { background: var(--danger); }
+.toast.toast-success { background: var(--success); }
+
+/* ==========================================================================
+   Attributs utiles
+   ========================================================================== */
+
+[hidden] { display: none !important; }
+
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   Grand écran et paysage bas : panneau latéral pleine hauteur
+   ==========================================================================
+   « Paysage bas » exige aussi 560 px de large : sur un téléphone tenu en portrait, le clavier réduit la hauteur
+   sous la largeur ; sans cette borne, le navigateur y voyait un paysage et rangeait la recherche en petit
+   panneau en haut à gauche au lieu de la laisser au-dessus du clavier.
+   ========================================================================== */
+
+@media (min-width: 720px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+    .sheet,
+    .sheet.sheet-peek,
+    .sheet.sheet-mid,
+    .sheet.sheet-full {
+        left: calc(var(--safe-left) + 0.75rem);
+        right: auto;
+        top: calc(var(--safe-top) + 0.75rem);
+        bottom: 0.75rem;
+        width: min(24rem, 46vw);
+        height: auto;
+        max-height: none;
+        border-radius: 1.25rem;
+        padding-bottom: 0;
+    }
+    .sheet-grab { display: none; }
+    .top-bar { padding-left: calc(var(--safe-left) + min(24rem, 46vw) + 1.5rem); }
+    .resume-banner { left: auto; right: 1rem; max-width: 22rem; bottom: 1rem; }
+    .toast-container { bottom: 1rem; }
 }
 
-.toast-warning { background-color: rgba(230, 126, 34, 0.95); }
-.toast-error { background-color: rgba(192, 57, 43, 0.95); }
-
-/* --- Message temporaire (ex. lieu introuvable dans un lien ?vers=) --- */
-.app-message {
-    position: fixed;
-    top: 15px;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: 90%;
-    padding: 12px 18px;
-    border-radius: 12px;
-    background-color: var(--primary-black);
-    color: var(--text-inverse);
-    font-size: 0.95rem;
-    z-index: 3000;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+/* Texte agrandi ou très petit écran : on serre sans rien rogner */
+@media (max-width: 374px) {
+    .screen { padding-left: calc(var(--safe-left) + 0.75rem); padding-right: calc(var(--safe-right) + 0.75rem); }
+    .guide-card, .lost-card { padding: 0.75rem; }
+    .guide-icon { width: 2.6rem; height: 2.6rem; font-size: 1.2rem; }
+    .guide-title { font-size: 1.1rem; }
+    .btn { font-size: 0.95rem; padding: 0.7rem 0.8rem; }
+    .screen-foot-row { flex-direction: column; }
 }
+
+
+/* ==========================================================================
+   Carte orientée selon l'itinéraire (guidage)
+   La carte est agrandie (diagonale de l'écran) puis tournée : aucun coin vide.
+   Les repères sont contre-tournés (.mk) pour rester droits.
+   ========================================================================== */
+
+#map.is-rotated { transition: transform var(--rot-time, 0.9s) cubic-bezier(0.45, 0, 0.25, 1), translate var(--rot-time, 0.9s) cubic-bezier(0.45, 0, 0.25, 1); transform-origin: 50% 50%; will-change: transform, translate; backface-visibility: hidden; }
+
+.map-fab {
+    position: absolute;
+    right: calc(var(--safe-right) + 0.75rem);
+    top: calc(var(--safe-top) + 4.35rem);
+    z-index: 500;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: none;
+    border-radius: 50%;
+    background: var(--surface-glass);
+    box-shadow: var(--shadow-1);
+    color: var(--ink-2);
+    font-size: 1.1rem;
+}
+.map-fab[aria-pressed="true"] { background: var(--accent); color: #ffffff; }
+
+@media (min-width: 720px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+    .map-fab { top: calc(var(--safe-top) + 4.35rem); }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+h2[tabindex="-1"]:focus { outline: none; }
+:focus-visible { outline: 3px solid #1b5fd1; outline-offset: 2px; }
+.guide-card h2:focus-visible, .lost-card h2:focus-visible { outline-color: #ffffff; }
+
+.preview-step-detail { display: block; font-size: 0.85em; opacity: 0.8; }
+.preview-step strong { font-weight: 600; }
+.guide-detail[hidden] { display: none; }
+
+/* ==========================================================================
+   Accueil réduit : barre de recherche flottante (reprise de l'ancien design)
+   Pastille blanche à contour vert au-dessus de la carte, sans fiche derrière.
+   Le panneau latéral (grand écran, paysage bas) garde sa mise en page.
+   ========================================================================== */
+
+@media not ((min-width: 720px) or ((orientation: landscape) and (max-height: 520px) and (min-width: 560px))) {
+    .sheet.sheet-peek[data-screen="home"] {
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+        pointer-events: none;
+    }
+    .sheet.sheet-peek[data-screen="home"] .sheet-grab { display: none; }
+    .sheet.sheet-peek[data-screen="home"] .screen-head { padding: 0 0.75rem; pointer-events: auto; }
+    .sheet.sheet-peek[data-screen="home"] .screen { justify-content: flex-end; padding-bottom: max(0.75rem, var(--safe-bottom)); }
+    .sheet.sheet-peek[data-screen="home"] .search-row {
+        background: var(--surface);
+        border: 3px solid var(--accent);
+        border-radius: 999px;
+        padding: 0.4rem 1rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .sheet.sheet-peek[data-screen="home"] .search-input { font-size: 1.1rem; padding: 0.4rem 0; }
+}
+
+/* Aides : position et "Comment ça marche" */
+.map-fab-locate { top: calc(var(--safe-top) + 7.35rem); }
+.map-fab-help { right: auto; left: calc(var(--safe-left) + 0.75rem); top: calc(var(--safe-top) + 4.35rem); }
+.map-fab:active { transform: scale(0.96); }
+@media (min-width: 720px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+    .map-fab-locate { top: calc(var(--safe-top) + 7.35rem); }
+    .map-fab-help { left: calc(var(--safe-left) + min(24rem, 46vw) + 1.5rem); top: calc(var(--safe-top) + 4.35rem); }
+}
+
+.help-dialog {
+    border: none;
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    width: min(32rem, calc(100% - 1.5rem));
+    max-height: calc(var(--vvh) - 2rem);
+    overflow-y: auto;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    color: var(--ink);
+}
+.help-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.help-dialog h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+.help-list { margin: 0 0 1rem; }
+.help-list dt { font-weight: 700; margin-top: 0.75rem; }
+.help-list dd { margin: 0.15rem 0 0; color: var(--ink-2); font-size: 0.95rem; }
+.recents-head { display: flex; align-items: center; justify-content: space-between; }
+.recents-clear { background: none; border: none; color: var(--accent-dark); font-size: 0.85rem; padding: 0.5rem; min-height: 2.75rem; }
+.locate-dot { width: 16px; height: 16px; border-radius: 50%; background: #1b5fd1; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(27, 95, 209, 0.4); }
+
+/* Guidage compact : la fiche s'ajuste à son contenu, la carte descend jusqu'à "Étape précédente" */
+.sheet.sheet-peek[data-screen="guide"],
+.sheet.sheet-mid[data-screen="guide"],
+.sheet.sheet-full[data-screen="guide"] { height: auto; transition: none; }
+.screen-guide .screen-head { gap: 0.4rem; padding-bottom: 0.35rem; }
+.screen-guide .guide-card { padding: 0.55rem 0.7rem; gap: 0.65rem; }
+.screen-guide .guide-icon { width: 2.4rem; height: 2.4rem; font-size: 1.15rem; border-radius: 0.75rem; }
+.screen-guide .guide-title { font-size: 1.1rem; margin-top: 0; line-height: 1.2; }
+.screen-guide .guide-detail { font-size: 0.8rem; margin-top: 0; }
+.screen-guide .guide-progress { font-size: 0.65rem; }
+.screen-guide .floor-strip { gap: 0.3rem; flex-wrap: nowrap; overflow-x: auto; }
+.screen-guide .floor-btn { padding: 0.25rem 0.7rem; font-size: 0.8rem; min-height: 2rem; white-space: nowrap; }
+.screen-guide .guide-secondary .btn-text { min-height: 2.25rem; padding: 0.2rem 0.5rem; font-size: 0.85rem; }
+.screen-guide .viewing-note { font-size: 0.78rem; padding: 0.3rem 0.6rem; }
+.screen-guide .screen-foot-row { flex-direction: row; gap: 0.5rem; padding-top: 0.25rem; }
+.screen-guide .screen-foot-row .btn { padding: 0.6rem 0.5rem; font-size: 0.95rem; min-height: 2.9rem; }
+.preview-time { margin: 0.4rem 0 0; font-size: 1rem; color: var(--accent-dark); }
+.preview-time strong { font-weight: 700; }
+
+/* ==========================================================================
+   Taille du texte, thème sombre, contraste élevé (réglages de l'aide)
+   ========================================================================== */
+
+html[data-text="large"] { font-size: 112.5%; }
+html[data-text="xlarge"] { font-size: 125%; }
+
+html[data-theme="dark"] {
+    --ink: #eef1f6; --ink-2: #c8cedb; --ink-3: #a3acbd;
+    --paper: #1b2130; --paper-2: #252c3d; --paper-3: #323b50; --line: #39425a;
+    --surface: #161b27; --surface-glass: rgba(22,27,39,0.96);
+    --accent-soft: #2b3a10; --accent-dark: #b4d24f;
+    color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]):not([data-theme="dark"]) {
+        --ink: #eef1f6; --ink-2: #c8cedb; --ink-3: #a3acbd;
+        --paper: #1b2130; --paper-2: #252c3d; --paper-3: #323b50; --line: #39425a;
+        --surface: #161b27; --surface-glass: rgba(22,27,39,0.96);
+        --accent-soft: #2b3a10; --accent-dark: #b4d24f;
+        color-scheme: dark;
+    }
+}
+
+html[data-contrast="more"] {
+    --ink: #000000; --ink-2: #000000; --ink-3: #1d2230;
+    --line: #000000; --paper-3: #b9bfce;
+    --accent: #3f5409; --accent-dark: #2f4006;
+}
+html[data-contrast="more"] .sheet, html[data-contrast="more"] .chip-btn, html[data-contrast="more"] .map-fab,
+html[data-contrast="more"] .result-item, html[data-contrast="more"] .btn-ghost { border: 2px solid var(--ink); }
+@media (prefers-contrast: more) {
+    html:not([data-contrast="off"]) {
+        --ink: #000000; --ink-2: #000000; --ink-3: #1d2230;
+        --line: #000000; --paper-3: #b9bfce;
+        --accent: #3f5409; --accent-dark: #2f4006;
+    }
+}
+html[data-theme="dark"][data-contrast="more"] { --ink: #ffffff; --ink-2: #ffffff; --ink-3: #e3e8f2; --line: #ffffff; --accent-dark: #d4ee6a; }
+
+/* Messages courts en haut, sous la barre : ils ne couvrent plus les boutons de la fiche */
+.toast-container {
+    top: calc(var(--safe-top) + 5.35rem);
+    bottom: auto;
+}
+@media (min-width: 720px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+    .toast-container { top: calc(var(--safe-top) + 5.35rem); bottom: auto; }
+}
+
+/* Réglages dans l'aide */
+.help-settings { display: grid; gap: 0.6rem; margin: 0 0 1rem; }
+.help-settings label { display: grid; gap: 0.2rem; font-weight: 600; }
+.help-settings select { font-size: 1rem; padding: 0.55rem; border-radius: 0.6rem; border: 1px solid var(--line); background: var(--paper-2); color: var(--ink); min-height: 2.75rem; }
+.help-actions { display: grid; gap: 0.5rem; margin-bottom: 0.75rem; }
+.help-dialog { background: var(--surface); }
+
+/* Étape en grand */
+.step-big { border: none; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: calc(var(--safe-top) + 1rem) 1rem calc(var(--safe-bottom) + 1rem); background: var(--accent); color: #ffffff; }
+.step-big[open] { display: flex; flex-direction: column; gap: 1rem; }
+.step-big-progress { font-size: 1rem; opacity: 0.9; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; }
+.step-big-main { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; }
+.step-big-icon { font-size: 3.5rem; }
+.step-big-title { font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.1; margin: 0; }
+.step-big-detail { font-size: clamp(1.2rem, 5vw, 1.75rem); margin: 0; opacity: 0.95; }
+.step-big-actions { display: grid; gap: 0.6rem; }
+.step-big-actions .btn { min-height: 3.75rem; font-size: 1.25rem; justify-content: center; }
+.step-big-actions .btn-light { background: #ffffff; color: #2f4006; }
+.step-big-actions .btn-clear { background: transparent; color: #ffffff; border: 2px solid #ffffff; }
+.guide-expand { background: rgba(255,255,255,0.18); border: none; color: #ffffff; width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; flex-shrink: 0; font-size: 1.1rem; }
+.help-sub { margin: 1rem 0 0.4rem; font-size: 1rem; }
+
+/* Bouton réglages : petit, sous le pavillon ; les menus du haut passent au-dessus */
+.map-fab-help { width: 2.4rem; height: 2.4rem; font-size: 0.95rem; }
+.help-details { margin-bottom: 0.5rem; }
+.help-details summary { font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; }
+
+/* Clavier ouvert (zone visible basse) : le niveau moyen occupe déjà tout l'espace utile, sans second saut */
+html[data-compact] .sheet.sheet-mid { height: var(--sheet-max); }
+.help-details summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; font-weight: 400; }
+.help-details[open] summary::after { content: "\2212"; }
+.help-details summary::-webkit-details-marker { display: none; }
+
+/* Arrêt intermédiaire : la destination finale suit l'arrêt dans l'aperçu */
+.route-then { color: var(--ink-3); }
+
+/* Zoom de la carte à la souris : boutons +/- seulement avec un pointeur précis (PC) */
+.map-zoom { display: none; }
+@media (hover: hover) and (pointer: fine) {
+    .map-zoom {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        position: absolute;
+        right: calc(var(--safe-right) + 0.75rem);
+        top: calc(var(--safe-top) + 10.35rem);
+        z-index: 500;
+    }
+    .map-zoom .map-fab { position: static; }
+    .map-fab { cursor: pointer; }
+}
+
+/* Panneau latéral (PC, paysage bas) : fiche d'un lieu, guidage, "perdu" et arrivée s'ajustent à leur
+   contenu au lieu de remplir toute la hauteur (ou de garder la hauteur fixe du téléphone, qui rognait l'arrivée) */
+@media (min-width: 720px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+    .sheet:is(.sheet-peek, .sheet-mid, .sheet-full):is([data-screen="place"], [data-screen="guide"], [data-screen="lost"], [data-screen="arrived"]) {
+        bottom: auto;
+        height: auto;
+        max-height: calc(var(--vvh) - var(--safe-top) - 1.5rem);
+        overflow: hidden;
+        padding-top: 0.6rem; /* le bandeau vert ne colle plus au bord haut du panneau */
+    }
+}
+
+/* Panneau latéral : marge basse et padding interne plus généreux (Safari PC, barres d'outils, zoom de page) */
+@media (min-width: 720px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+    .sheet,
+    .sheet.sheet-peek,
+    .sheet.sheet-mid,
+    .sheet.sheet-full { bottom: 1.5rem; }
+    .sheet .screen { padding-bottom: 1rem; }
+    .sheet:is(.sheet-peek, .sheet-mid, .sheet-full):is([data-screen="place"], [data-screen="guide"], [data-screen="lost"], [data-screen="arrived"]) {
+        max-height: calc(var(--vvh) - var(--safe-top) - 2.25rem);
+    }
+}
+
+/* Marge haute aussi (le panneau touchait le haut de la fenêtre) */
+@media (min-width: 720px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+    .sheet,
+    .sheet.sheet-peek,
+    .sheet.sheet-mid,
+    .sheet.sheet-full { top: calc(var(--safe-top) + 1.5rem); }
+    .sheet:is(.sheet-peek, .sheet-mid, .sheet-full):is([data-screen="place"], [data-screen="guide"], [data-screen="lost"], [data-screen="arrived"]) {
+        max-height: calc(var(--vvh) - var(--safe-top) - 3rem);
+    }
+}
+
+/* Panneau PC : le haut de tous les écrans (titre "D'où pars-tu ?", barre de recherche et son anneau de focus)
+   ne doit plus être rogné par le bord arrondi du panneau */
+@media (min-width: 720px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+    .sheet .screen { padding-top: 0.9rem; }
+    .sheet:is(.sheet-peek, .sheet-mid, .sheet-full):is([data-screen="place"], [data-screen="guide"], [data-screen="lost"], [data-screen="arrived"]) { padding-top: 0; }
+}
+
+.btn-text-danger { color: #ff8a80; }
+
+/* Actions secondaires de l'aperçu (départ, arrêt, destination) : compactes, côte à côte, pour laisser de la place aux étapes */
+.foot-secondary { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.foot-secondary .btn { flex: 1 1 9rem; width: auto; min-height: 2.6rem; padding: 0.45rem 0.6rem; font-size: 0.9rem; }
+.foot-secondary .btn[hidden] { display: none; }
+
+/* ==========================================================================
+   Pop-up personnalisés : confirmation, erreur bloquante, toasts
+   ========================================================================== */
+
+.alert-dialog {
+    border: none;
+    border-radius: 1.5rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    width: min(21rem, calc(100% - 2rem));
+    background: var(--surface);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+.alert-dialog[open] { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.alert-dialog::backdrop { background: rgba(10, 14, 22, 0.55); backdrop-filter: blur(2px); }
+
+.alert-icon {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    background: var(--paper-2);
+    color: var(--accent-dark);
+}
+.alert-icon-danger { background: rgba(192, 57, 43, 0.14); color: var(--danger); }
+.alert-icon-warning { background: rgba(184, 113, 12, 0.14); color: var(--warning); }
+.alert-title { font-size: 1.2rem; line-height: 1.25; }
+.alert-text { color: var(--ink-2); font-size: 0.95rem; }
+.alert-actions { display: flex; gap: 0.5rem; width: 100%; margin-top: 0.6rem; }
+.alert-actions .btn { flex: 1 1 0; min-width: 0; padding: 0.7rem 0.6rem; }
+.btn-danger { background: var(--danger); color: #ffffff; }
+
+.data-error { gap: 0.6rem; padding: 1.5rem 1.25rem; border-radius: 1.5rem; max-width: min(21rem, calc(100% - 2rem)); }
+.data-error .btn { width: 100%; margin-top: 0.3rem; }
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 14px;
+    padding: 0.65rem 0.9rem;
+    text-align: left;
+    box-shadow: var(--shadow-2);
+    border-left: 4px solid rgba(255, 255, 255, 0.55);
+}
+.toast i { flex: 0 0 auto; font-size: 1.05rem; }
+.app-message { border-radius: 14px; box-shadow: var(--shadow-2); }
+
+.pin-result {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Mobile : zones blanches au focus d'un champ de texte
+   ========================================================================== */
+
+/* Le fond de la page est celui de la fiche : sur iPhone, la barre d'outils du clavier (flèches, validation) flotte
+   au-dessus du clavier, hors de la zone visible de la page, et laissait apparaître un fond clair. Elle se fond
+   maintenant dans la fiche, qui est collée juste au-dessus. */
+html { background: var(--surface); }
+body { background: transparent; }
+
+/* Champs : pas de fond ni d'ombre interne natifs (iOS peint un rectangle clair), 16 px minimum pour
+   éviter le zoom automatique de iOS, et un autoremplissage aux couleurs de l'application */
+.search-input, input[type="text"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: transparent;
+    border-radius: 0;
+    font-size: max(16px, 1rem);
+    caret-color: var(--accent-dark);
+}
+.search-input:-webkit-autofill,
+.search-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: 0 0 0 1000px var(--paper-2) inset;
+    transition: background-color 9999s ease-out 0s;
+}
+.search-input::selection { background: rgba(107, 137, 21, 0.35); color: var(--ink); }
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+/* Clavier ouvert (zone très basse) : on garde une part de carte visible au lieu de tout couvrir */
+html[data-compact] .sheet.sheet-mid[data-screen="home"],
+html[data-compact] .sheet.sheet-mid[data-screen="origin"] { height: min(calc(var(--vvh) * 0.5), var(--sheet-max)); }
+
+/* L'anneau de focus du champ est celui de sa rangée (.search-row:focus-within), pas un rectangle bleu natif */
+.search-input:focus-visible { outline: none; }
+
+.data-error { width: min(21rem, calc(100% - 2rem)); }
+
+/* Petits écrans : les trois actions du guidage tiennent sur une ligne (pictogrammes masqués) */
+@media (max-width: 420px) {
+    .screen-guide .guide-secondary { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+    .screen-guide .guide-secondary .btn-text { padding: 0.2rem 0.35rem; font-size: 0.85rem; white-space: nowrap; }
+    .screen-guide .guide-secondary .btn-text i { display: none; }
+}
+
+/* ==========================================================================
+   Écran d'installation obligatoire
+   ========================================================================== */
+
+.install-gate {
+    position: absolute;
+    inset: 0;
+    z-index: 980;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--safe-top) + 1rem) 1rem calc(var(--safe-bottom) + 1rem);
+    background: var(--surface);
+    overflow-y: auto;
+}
+.gate-card {
+    width: min(26rem, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    text-align: center;
+}
+.gate-card .alert-icon { width: 4.5rem; height: 4.5rem; font-size: 2rem; background: var(--accent-soft); }
+.gate-card .alert-title { font-size: 1.5rem; }
+.gate-card .alert-text { font-size: 1rem; }
+.gate-steps { text-align: left; margin: 0; padding-left: 1.3rem; color: var(--ink-2); display: flex; flex-direction: column; gap: 0.5rem; }
+.gate-skip { color: var(--ink-3); text-decoration: underline; margin-top: 0.4rem; }
+
+/* ==========================================================================
+   Mouvement : tout ce qui apparaît ou disparaît s'anime (plus de pop-up sec)
+   ========================================================================== */
+/* Principe :
+   - entrée : une animation CSS dès que l'élément n'est plus [hidden] / que le dialogue est [open] (marche partout) ;
+   - sortie : [hidden] et dialog:not([open]) deviennent transparents, et `display` est animé en mode discret, ce qui
+     garde l'élément affiché le temps du fondu (navigateurs récents ; sinon la sortie est simplement immédiate) ;
+   - on utilise les propriétés `translate` et `scale`, qui s'ajoutent aux `transform` existants (centrage, rotation) sans les écraser ;
+   - prefers-reduced-motion ramène toutes les durées à presque zéro (règle en tête de fichier). */
+:root {
+    --ease-out: cubic-bezier(0.22, 0.7, 0.2, 1);
+    --t-fast: 0.15s;
+    --t-base: 0.24s;
+}
+
+@keyframes ui-in { from { opacity: 0; translate: 0 10px; scale: 0.97; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-screen { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes ui-slide-up { from { opacity: 0; translate: 0 2.5rem; } to { opacity: 1; translate: 0 0; } }
+
+/* Menus déroulants : s'ouvrent depuis leur bouton */
+.pop-menu { transform-origin: top left; }
+.pop-menu-right { transform-origin: top right; }
+
+/* Boutons flottants : fondu à l'apparition (pas de sortie animée nécessaire) */
+.map-fab:not([hidden]) { animation: ui-fade var(--t-base) ease both; }
+
+/* Écran de la fiche : le nouveau contenu arrive en douceur (la hauteur de la fiche s'anime déjà) */
+.screen:not([hidden]) { animation: ui-screen var(--t-base) var(--ease-out) both; }
+
+/* Navigateurs sans transition de `display` : entrée par animation, sortie immédiate */
+@supports not (transition-behavior: allow-discrete) {
+    .pop-menu:not([hidden]), .resume-banner:not([hidden]), .offline-status:not([hidden]), .app-message:not([hidden]),
+    dialog[open] { animation: ui-in var(--t-base) var(--ease-out) both; }
+    .loading-overlay:not([hidden]), .data-error:not([hidden]), .install-gate:not([hidden]),
+    .viewing-note:not([hidden]), .preview-error:not([hidden]), dialog[open]::backdrop { animation: ui-fade var(--t-base) ease both; }
+    dialog.step-big[open] { animation: ui-slide-up 0.3s var(--ease-out) both; }
+}
+
+/* Retour d'appui et survol */
+.btn, .btn-text, .menu-item, .chip-btn, .result-item, .map-fab, .sheet-handle {
+    transition: background-color var(--t-fast) ease, color var(--t-fast) ease, scale 0.12s var(--ease-out), opacity var(--t-fast) ease;
+}
+.btn:active, .map-fab:active, .chip-btn:active { scale: 0.97; }
+.menu-item:active, .result-item:active { scale: 0.99; }
+.btn:disabled:active { scale: 1; }
+
+@supports (transition-behavior: allow-discrete) {
+    /* Entrée ET sortie par transition : l'état de départ (@starting-style) est celui de la sortie */
+    .pop-menu, .resume-banner, .offline-status, .app-message, .loading-overlay, .data-error, .install-gate, .viewing-note, .preview-error {
+        transition: opacity var(--t-base) ease, translate var(--t-base) var(--ease-out), scale var(--t-base) var(--ease-out), display var(--t-base) allow-discrete;
+    }
+    .pop-menu[hidden], .resume-banner[hidden], .offline-status[hidden], .app-message[hidden] {
+        opacity: 0; translate: 0 8px; scale: 0.97; pointer-events: none;
+    }
+    .loading-overlay[hidden], .data-error[hidden], .install-gate[hidden], .viewing-note[hidden], .preview-error[hidden] {
+        opacity: 0; pointer-events: none;
+    }
+    @starting-style {
+        .pop-menu:not([hidden]), .resume-banner:not([hidden]), .offline-status:not([hidden]), .app-message:not([hidden]) {
+            opacity: 0; translate: 0 8px; scale: 0.97;
+        }
+        .loading-overlay:not([hidden]), .data-error:not([hidden]), .install-gate:not([hidden]), .viewing-note:not([hidden]), .preview-error:not([hidden]) {
+            opacity: 0;
+        }
+    }
+
+    dialog {
+        transition: opacity var(--t-base) ease, translate var(--t-base) var(--ease-out), scale var(--t-base) var(--ease-out), display var(--t-base) allow-discrete, overlay var(--t-base) allow-discrete;
+    }
+    dialog:not([open]) { opacity: 0; translate: 0 10px; scale: 0.97; }
+    dialog.step-big:not([open]) { translate: 0 2.5rem; scale: 1; }
+    dialog::backdrop { transition: opacity var(--t-base) ease, display var(--t-base) allow-discrete, overlay var(--t-base) allow-discrete; }
+    dialog:not([open])::backdrop { opacity: 0; }
+    @starting-style {
+        dialog[open] { opacity: 0; translate: 0 10px; scale: 0.97; }
+        dialog.step-big[open] { translate: 0 2.5rem; scale: 1; }
+        dialog[open]::backdrop { opacity: 0; }
+    }
+}
+
+/* Clavier ouvert sur téléphone (zone visible basse, écran étroit) : la fiche de recherche reste petite
+   (champ + un ou deux résultats) pour laisser la carte visible */
+@media (max-width: 719px) and (max-height: 640px) {
+    .sheet.sheet-mid[data-screen="home"],
+    .sheet.sheet-mid[data-screen="origin"] { height: min(calc(var(--vvh) * 0.4), 13rem, var(--sheet-max)); }
+}
+@media (max-width: 719px) {
+    html[data-compact] .sheet.sheet-mid[data-screen="home"],
+    html[data-compact] .sheet.sheet-mid[data-screen="origin"] { height: min(calc(var(--vvh) * 0.4), 11.5rem, var(--sheet-max)); }
+}
+
+/* Le clavier réduit la zone visible d'un coup : on anime ce changement de hauteur (après le premier calcul,
+   pour ne rien animer au chargement) afin que la fiche suive le clavier au lieu de sauter */
+html.vv-animate #app { transition: height 0.28s var(--ease-out), top 0.28s var(--ease-out); }
+
+/* Choix du type de chemin (intérieur / plus court / extérieur) */
+.seg { display: flex; gap: 0.25rem; padding: 0.2rem; background: var(--paper-2); border-radius: 999px; margin-bottom: 0.2rem; }
+.seg-btn {
+    flex: 1 1 0; min-height: 2.5rem; padding: 0.35rem 0.5rem; border: none; border-radius: 999px;
+    background: transparent; color: var(--ink-2); font-size: 0.85rem; font-weight: 500;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    transition: background-color var(--t-base) ease, color var(--t-base) ease, box-shadow var(--t-base) ease;
+}
+.seg-btn[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; box-shadow: var(--shadow-1); }
+.seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pref-note-flush { padding-left: 0.2rem; margin-bottom: 0.4rem; }
+html[data-compact] .seg-btn i { display: none; }
+
+/* Étape suivante ou précédente : le contenu de la carte arrive en glissant, la carte reste en place */
+@keyframes guide-swap { from { opacity: 0; translate: var(--swap-x, 0) 0; } to { opacity: 1; translate: 0 0; } }
+.guide-card.is-swapping .guide-icon,
+.guide-card.is-swapping .guide-text { animation: guide-swap 0.28s var(--ease-out) both; }
+.guide-card.is-swapping .guide-text { animation-delay: 0.03s; }
+
+/* Repère de l'étape active : il est recréé à chaque étape, il apparaît donc en grandissant plutôt que de surgir */
+@keyframes ring-in { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+.pin-active .active-ring { animation: ring-in 0.32s var(--ease-out) both; }
+.pin-active .active-arrow, .pin-active .step-chip { animation: ui-fade 0.32s ease both; }
+
+/* Plans d'étage : fondu lors d'un changement de niveau (voir setFloor dans map.js) */
+.leaflet-image-layer { transition: opacity 0.3s ease; }
+
+/* Tronçon actif du tracé : fondu à l'apparition (voir drawRoute) */
+.route-seg-in { animation: ui-fade 0.35s ease both; }
+
+/* Option « Sans escalier » dans l'en-tête de l'aperçu : toujours visible, jamais sous le pied fixe */
+.screen-preview .screen-head > .toggle-row { padding: 0.2rem 0; min-height: 2.75rem; border-top: 1px solid var(--line); }
+
+/* Aperçu : la fiche à mi-hauteur ne descend pas sous le minimum qui loge l'en-tête (départ, arrivée, durée, option
+   « Sans escalier »), un peu de liste et le pied fixe ; sinon, sur un écran bas (360 x 640), le pied sortait de l'écran */
+.sheet.sheet-mid[data-screen="preview"] { height: min(max(calc(var(--vvh) * 0.56), 28rem), var(--sheet-max)); }
+
+/* Ordinateur : au repos, le panneau d'accueil se limite au champ de recherche (la carte garde la place) ; il se
+   déploie quand on clique dans le champ, ou dès qu'il contient une saisie donc des résultats */
+@media (min-width: 720px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+    .sheet[data-screen="home"]:not(:focus-within):has(#search-input:placeholder-shown) { bottom: auto; }
+    .sheet[data-screen="home"]:not(:focus-within):has(#search-input:placeholder-shown) .screen-scroll { display: none; }
+}
+
+/* Ordinateur (grand écran, souris) : tout l'affichage est en rem, on réduit donc la base à 14 px
+ * (au lieu de 16) pour que la fiche, les boutons et les textes prennent moins de place. Les réglages
+ * « Grande » et « Très grande » (html[data-text]) gardent leur valeur : ils passent devant par spécificité. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    html:not([data-text="large"]):not([data-text="xlarge"]) { font-size: 87.5%; }
+}
+
+/* Arrivée : la fiche est assez haute pour montrer la pastille verte, le nom de la salle et les boutons
+   (avec « Continuer vers... » en plus quand il y a un arrêt suivant) ; avant, la pastille était coupée */
+.sheet[data-screen="arrived"].sheet-peek { height: min(17.5rem, var(--sheet-max)); }
+.sheet[data-screen="arrived"].sheet-peek:has(#btn-continue:not([hidden])) { height: min(22rem, var(--sheet-max)); }
+.screen-arrived .screen-scroll { gap: 0.35rem; }
+
+/* Points du trajet (départ, destination, arrêt) : lignes entières à toucher, avec une flèche qui l'indique */
+button.route-point {
+    width: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0 0.25rem;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+button.route-point[hidden] { display: none; }
+button.route-point > span:not(.route-then) { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+button.route-point .route-go { width: auto; margin-left: auto; color: var(--ink-3); font-size: 0.75rem; }
+button.route-point:active { background: var(--paper-3); }
+@media (hover: hover) { button.route-point:hover { background: var(--paper-3); } }
+button.route-point:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Clavier ouvert sur « D'où pars-tu ? » : la consigne cède la place, sinon l'en-tête (titre, consigne, champ) prend
+   presque toute la fiche et il ne reste aucune ligne de résultat sous le champ de recherche */
+@media (max-width: 719px) and (max-height: 640px) {
+    .sheet.sheet-mid[data-screen="origin"] .origin-hint { display: none; }
+    .sheet.sheet-mid[data-screen="origin"] { height: min(calc(var(--vvh) * 0.6), 15rem, var(--sheet-max)); }
+}
+@media (max-width: 719px) {
+    html[data-compact] .sheet.sheet-mid[data-screen="origin"] { height: min(calc(var(--vvh) * 0.7), 15rem, var(--sheet-max)); }
+}
+
+/* Le clavier se superpose à la fiche (elle ne rétrécit plus) : les listes gardent de la place en bas pour pouvoir
+   défiler au-dessus de lui ; --kb vaut 0 quand le clavier est fermé (voir viewport.js) */
+.screen-home .screen-scroll,
+.screen-origin .screen-scroll { padding-bottom: calc(0.5rem + var(--kb, 0px)); }

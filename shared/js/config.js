@@ -75,10 +75,18 @@ export const SHARED_CONFIG = {
         { id: "autre", label: "Autre" }
     ],
 
+    // Pavillons : le sélecteur de niveau ne propose que les niveaux dont le plan existe (champ "building" des PLANS)
+    BUILDINGS: [
+        { id: "pp", name: "Pavillon Principal" },
+        { id: "ph", name: "Pavillon Alphonse-Desjardins" },
+        { id: "pss", name: "Pavillon Sciences Santé" }
+    ],
+
     // Plans des bâtiments par étages
     PLANS: [
         {
             id: "pp_nv0",
+            building: "pp",
             name: "Pavillon Principal (Nv 0)",
             floor: "0",
             url: "../plans/pp/pp_nv0.svg",
@@ -91,13 +99,15 @@ export const SHARED_CONFIG = {
         },
         {
             id: "ph_nv0",
-            name: "Pavillon Humanités (Nv 0)",
+            building: "ph",
+            name: "Pavillon Alphonse-Desjardins (Nv 0)",
             floor: "0",
             url: "../plans/ph/ph_nv0.svg",
             coords: BUILDING_COORDS.ph
         },
         {
             id: "pp_nv1",
+            building: "pp",
             name: "Pavillon Principal (Nv 1)",
             floor: "1",
             url: "../plans/pp/pp_nv1.svg",
@@ -105,13 +115,15 @@ export const SHARED_CONFIG = {
         },
         {
             id: "ph_nv1",
-            name: "Pavillon Humanités (Nv 1)",
+            building: "ph",
+            name: "Pavillon Alphonse-Desjardins (Nv 1)",
             floor: "1",
             url: "../plans/ph/ph_nv1.svg",
             coords: BUILDING_COORDS.ph
         },
         {
             id: "pss_nv1",
+            building: "pss",
             name: "Pavillon Sciences Santé (Nv 1)",
             floor: "1",
             url: "../plans/pss/pss_nv1.svg",
@@ -119,6 +131,7 @@ export const SHARED_CONFIG = {
         },
         {
             id: "pp_nv2",
+            building: "pp",
             name: "Pavillon Principal (Nv 2)",
             floor: "2",
             url: "../plans/pp/pp_nv2.svg",
@@ -126,20 +139,88 @@ export const SHARED_CONFIG = {
         },
         {
             id: "ph_nv2",
-            name: "Pavillon Humanités (Nv 2)",
+            building: "ph",
+            name: "Pavillon Alphonse-Desjardins (Nv 2)",
             floor: "2",
             url: "../plans/ph/ph_nv2.svg",
             coords: BUILDING_COORDS.ph
         },
         {
             id: "pss_nv2",
+            building: "pss",
             name: "Pavillon Sciences Santé (Nv 2)",
             floor: "2",
             url: "../plans/pss/pss_nv2.svg",
             coords: BUILDING_COORDS.pss
         },
         {
+            id: "ph_nv3",
+            building: "ph",
+            name: "Pavillon Alphonse-Desjardins (Nv 3)",
+            floor: "3",
+            url: "../plans/ph/ph_nv3.svg",
+            // Plan issu de plans_prof/PH (PDF niveau 3), recalé sur ph_nv2 par corrélation d'image (docs/plans-ph.md)
+            coords: {
+                topLeft: [48.419713, -71.051484],
+                topRight: [48.420251, -71.050934],
+                bottomLeft: [48.419515, -71.051001]
+            }
+        },
+        {
+            id: "ph_nv4",
+            building: "ph",
+            name: "Pavillon Alphonse-Desjardins (Nv 4)",
+            floor: "4",
+            url: "../plans/ph/ph_nv4.svg",
+            // Plan issu de plans_prof/PH (PDF niveau 4), recalé sur ph_nv2 par corrélation d'image (docs/plans-ph.md)
+            coords: {
+                topLeft: [48.419712, -71.051468],
+                topRight: [48.420246, -71.050922],
+                bottomLeft: [48.419515, -71.050988]
+            }
+        },
+        {
+            id: "ph_nv5",
+            building: "ph",
+            name: "Pavillon Alphonse-Desjardins (Nv 5)",
+            floor: "5",
+            url: "../plans/ph/ph_nv5.svg",
+            // Plan issu de plans_prof/PH (PDF niveau 5), recalé sur ph_nv2 par corrélation d'image (docs/plans-ph.md)
+            coords: {
+                topLeft: [48.419714, -71.051473],
+                topRight: [48.420249, -71.050926],
+                bottomLeft: [48.419516, -71.050992]
+            }
+        },
+        {
+            id: "ph_nv6",
+            building: "ph",
+            name: "Pavillon Alphonse-Desjardins (Nv 6)",
+            floor: "6",
+            url: "../plans/ph/ph_nv6.svg",
+            // Plan issu de plans_prof/PH (PDF niveau 6), recalé sur ph_nv2 par corrélation d'image (docs/plans-ph.md)
+            coords: {
+                topLeft: [48.419714, -71.051485],
+                topRight: [48.420253, -71.050933],
+                bottomLeft: [48.419515, -71.051000]
+            }
+        },
+        {
+            id: "ph_nv7",
+            building: "ph",
+            name: "Pavillon Alphonse-Desjardins (Nv 7)",
+            floor: "7",
+            url: "../plans/ph/ph_nv7.svg",
+            // Plan issu de plans_prof/PH (PDF niveau 7), recalé sur ph_nv2 par corrélation d'image (docs/plans-ph.md)
+            coords: {
+                topLeft: [48.419717, -71.051465],
+                topRight: [48.420251, -71.050919],
+                bottomLeft: [48.419520, -71.050985]
+            }
+        },
+        {
             id: "pp_nv3",
+            building: "pp",
             name: "Pavillon Principal (Nv 3)",
             floor: "3",
             url: "../plans/pp/pp_nv3-cropped.svg",
@@ -152,6 +233,7 @@ export const SHARED_CONFIG = {
         },
         {
             id: "pp_nv4",
+            building: "pp",
             name: "Pavillon Principal (Nv 4)",
             floor: "4",
             url: "../plans/pp/pp_nv4-cropped.svg",

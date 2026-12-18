@@ -14,6 +14,8 @@
  * * FONCTIONS PRINCIPALES :
  * - parseDestinationParams(search) : Lit "depuis" et "vers" dans la partie
  * requête de l'adresse (window.location.search).
+ * - parseActionParam(search) : Lit "action" (raccourcis de l'icône : toilettes,
+ * ascenseur, sortie, reprendre) ; toute autre valeur est ignorée.
  * - findNodeByName(nodes, name) : Retrouve le nœud qui porte exactement ce
  * nom, sans tenir compte de la casse, des accents ni des espaces en trop.
  * - buildDestinationUrl(baseUrl, { depuis, vers }) : Fabrique une adresse
@@ -37,6 +39,16 @@ export function parseDestinationParams(search) {
         return value === '' ? null : value;
     };
     return { depuis: read('depuis'), vers: read('vers') };
+}
+
+// Actions acceptées par les raccourcis du manifest (appui long sur l'icône).
+// Liste fermée : une adresse ne peut déclencher que ces comportements.
+export const SHORTCUT_ACTIONS = ['toilettes', 'ascenseur', 'sortie', 'reprendre'];
+
+export function parseActionParam(search) {
+    const params = new URLSearchParams(typeof search === 'string' ? search : '');
+    const value = (params.get('action') || '').trim().toLowerCase();
+    return SHORTCUT_ACTIONS.includes(value) ? value : null;
 }
 
 // Nœud dont le nom correspond exactement (après normalisation), sinon null.

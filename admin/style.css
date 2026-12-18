@@ -2,7 +2,7 @@ body, html {
     margin: 0;
     padding: 0;
     height: 100%;
-    font-family: 'Roboto';
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     overflow: hidden;
 }
 
@@ -50,7 +50,7 @@ body, html {
 
 /* --- Formualaire --- */
 .form-group { margin-bottom: 10px; }
-.form-group label { display: block; font-size: 0.85rem; color: #666; }
+.form-group label, .form-group .form-label { display: block; font-size: 0.85rem; color: #666; }
 .form-group input, .form-group select { width: 100%; padding: 5px; box-sizing: border-box; }
 .form-group input[type="checkbox"] { width: auto; }
 .btn-delete { --btn-color: #f44336; width:100% }
@@ -89,6 +89,10 @@ body, html {
 /*--------Utility---------*/
 /*------------------------*/
 .hidden { display: none; }
+.mt-xs { margin-top: 5px; }
+.input-readonly { background: #eee; }
+.input-lien { cursor: pointer; }
+.form-row { display: flex; gap: 5px; }
 
 /* Classe pour faire pivoter le plan de l'UQAC */
 .rotated-floorplan {
@@ -107,4 +111,13 @@ body, html {
     padding: 10px 12px;
     margin: 10px;
     font-size: 0.9rem;
+}
+
+/*------------------------*/
+/*----- Accessibilité ----*/
+/*------------------------*/
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #1565c0;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
 }

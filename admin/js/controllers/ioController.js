@@ -161,7 +161,6 @@ export function saveToLocalStorage() {
     const graphData = generateGraphData();
 
     localStorage.setItem('ouqac_map_data', JSON.stringify(graphData));
-    console.log("Sauvegarde automatique effectuée.");
 }
 
 export function loadFromLocalStorage() {
@@ -184,7 +183,6 @@ export function loadFromLocalStorage() {
         }
 
         buildGraphFromData(data);
-        console.log("Données chargées depuis le cache local.");
         return true;
 
     } catch (err) {

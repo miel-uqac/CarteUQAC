@@ -1,0 +1,3883 @@
+{
+ "metadata": {
+  "name": "OùQAC - Extérieur du campus",
+  "generatedBy": "scripts/extraire-exterieur.mjs",
+  "source": "OpenStreetMap, export graph/sources/osm-campus.osm (© contributeurs OpenStreetMap, ODbL)",
+  "schemaVersion": 2,
+  "note": "Cheminements extérieurs et pavillons sans plan intérieur. Fusionné à graph/graph.json au chargement ; graph.json n'est pas modifié."
+ },
+ "pavilions": [
+  {
+   "letter": "A",
+   "name": "Pavillon des arts",
+   "osmWay": "213183625",
+   "distanceToPath": 0
+  },
+  {
+   "letter": "B",
+   "name": "Pavillon de recherche sur le bois",
+   "osmWay": "213211011",
+   "distanceToPath": 4.4
+  },
+  {
+   "letter": "F",
+   "name": "Pavillon de recherche forestière",
+   "osmWay": "213211010",
+   "distanceToPath": 3.7
+  },
+  {
+   "letter": "G",
+   "name": "Pavillon de recherche sur le givrage",
+   "osmWay": "213182250",
+   "distanceToPath": 2.5
+  },
+  {
+   "letter": "K",
+   "name": "Pavillon de la culture des peuples autochtones Rio Tinto",
+   "osmWay": "461995231",
+   "distanceToPath": 12.4
+  },
+  {
+   "letter": "M",
+   "name": "Aréna et terrain synthétique",
+   "osmWay": "213210133",
+   "distanceToPath": 5.1
+  },
+  {
+   "letter": "R",
+   "name": "Pavillon Parc technologique",
+   "osmWay": "213209352",
+   "distanceToPath": 16.9
+  },
+  {
+   "letter": "S",
+   "name": "Pavillon sportif",
+   "osmWay": "212540570",
+   "distanceToPath": 6.4
+  },
+  {
+   "letter": "T",
+   "name": "Pavillon Rio Tinto, Laboratoire CURAL",
+   "osmWay": "213209353",
+   "distanceToPath": 15.8
+  },
+  {
+   "letter": "U",
+   "name": "Pavillon Promotion Saguenay",
+   "osmWay": "291896059",
+   "distanceToPath": 8
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ext_2934344005",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4205684,
+   "lng": -71.0525802
+  },
+  {
+   "id": "ext_2934344006",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.420905,
+   "lng": -71.0522783
+  },
+  {
+   "id": "ext_554250873",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4211034,
+   "lng": -71.0527845
+  },
+  {
+   "id": "ext_7103573887",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4214458,
+   "lng": -71.0540526
+  },
+  {
+   "id": "ext_7103573890",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4214167,
+   "lng": -71.0542194
+  },
+  {
+   "id": "ext_7002580726",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4196763,
+   "lng": -71.055371
+  },
+  {
+   "id": "ext_2954078455",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4208102,
+   "lng": -71.0520594
+  },
+  {
+   "id": "ext_2934344004",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4206019,
+   "lng": -71.0515782
+  },
+  {
+   "id": "ext_2934344008",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4193654,
+   "lng": -71.0525365
+  },
+  {
+   "id": "ext_2934344007",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4192343,
+   "lng": -71.0522281
+  },
+  {
+   "id": "ext_4199164187",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.418563,
+   "lng": -71.048198
+  },
+  {
+   "id": "ext_4199164186",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4186435,
+   "lng": -71.0480345
+  },
+  {
+   "id": "ext_4574322557",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4185785,
+   "lng": -71.0468811
+  },
+  {
+   "id": "ext_2920343846",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.418542,
+   "lng": -71.0482473
+  },
+  {
+   "id": "ext_2920343848",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4189852,
+   "lng": -71.049214
+  },
+  {
+   "id": "ext_2920343849",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4191432,
+   "lng": -71.0495736
+  },
+  {
+   "id": "ext_9496483241",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4197777,
+   "lng": -71.0536468
+  },
+  {
+   "id": "ext_9496483238",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4198476,
+   "lng": -71.0537977
+  },
+  {
+   "id": "ext_554250920",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.420334,
+   "lng": -71.0509657
+  },
+  {
+   "id": "ext_2920343857",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4186969,
+   "lng": -71.0503162
+  },
+  {
+   "id": "ext_2920343855",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4189046,
+   "lng": -71.050078
+  },
+  {
+   "id": "ext_2920343851",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4189263,
+   "lng": -71.0498118
+  },
+  {
+   "id": "ext_2920343859",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184562,
+   "lng": -71.0507667
+  },
+  {
+   "id": "ext_2934252984",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.418458,
+   "lng": -71.0510393
+  },
+  {
+   "id": "ext_10880772259",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4177171,
+   "lng": -71.0535357
+  },
+  {
+   "id": "ext_554250817",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4174259,
+   "lng": -71.0538235
+  },
+  {
+   "id": "ext_2229182243",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4183341,
+   "lng": -71.0529258
+  },
+  {
+   "id": "ext_554250902",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4177675,
+   "lng": -71.0536398
+  },
+  {
+   "id": "ext_2920343870",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4189883,
+   "lng": -71.0499752
+  },
+  {
+   "id": "ext_2920343871",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4191389,
+   "lng": -71.0503854
+  },
+  {
+   "id": "ext_507962386",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184787,
+   "lng": -71.0528447
+  },
+  {
+   "id": "ext_2889709648",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4176121,
+   "lng": -71.051934
+  },
+  {
+   "id": "ext_2889709647",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4173617,
+   "lng": -71.0523227
+  },
+  {
+   "id": "ext_554250814",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4170792,
+   "lng": -71.0531884
+  },
+  {
+   "id": "ext_2889709650",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4180216,
+   "lng": -71.0518282
+  },
+  {
+   "id": "ext_507962259",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4218046,
+   "lng": -71.0478527
+  },
+  {
+   "id": "ext_554250784",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4215682,
+   "lng": -71.0473547
+  },
+  {
+   "id": "ext_554250783",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4213066,
+   "lng": -71.0476192
+  },
+  {
+   "id": "ext_2934252906",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4191287,
+   "lng": -71.0521587
+  },
+  {
+   "id": "ext_2934252912",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184962,
+   "lng": -71.0524437
+  },
+  {
+   "id": "ext_12880168444",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4185747,
+   "lng": -71.0528777
+  },
+  {
+   "id": "ext_2229182375",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184196,
+   "lng": -71.0529708
+  },
+  {
+   "id": "ext_2934252910",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4179007,
+   "lng": -71.0515593
+  },
+  {
+   "id": "ext_554250805",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4175945,
+   "lng": -71.0508783
+  },
+  {
+   "id": "ext_14288966372",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4172511,
+   "lng": -71.0501147
+  },
+  {
+   "id": "ext_554250807",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4168855,
+   "lng": -71.0516005
+  },
+  {
+   "id": "ext_554250809",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4167773,
+   "lng": -71.0518151
+  },
+  {
+   "id": "ext_554250810",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4166007,
+   "lng": -71.0524846
+  },
+  {
+   "id": "ext_554250811",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4166007,
+   "lng": -71.0525962
+  },
+  {
+   "id": "ext_14288966376",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4170913,
+   "lng": -71.0497594
+  },
+  {
+   "id": "ext_14288966375",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4165524,
+   "lng": -71.0509897
+  },
+  {
+   "id": "ext_2014579986",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4168556,
+   "lng": -71.0492353
+  },
+  {
+   "id": "ext_14288966377",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.416667,
+   "lng": -71.0501381
+  },
+  {
+   "id": "ext_554250847",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4164559,
+   "lng": -71.0483465
+  },
+  {
+   "id": "ext_4361307800",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4178653,
+   "lng": -71.0469663
+  },
+  {
+   "id": "ext_4207418841",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4169848,
+   "lng": -71.0492477
+  },
+  {
+   "id": "ext_2920343861",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.418131,
+   "lng": -71.0481062
+  },
+  {
+   "id": "ext_4574299120",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4210815,
+   "lng": -71.0476564
+  },
+  {
+   "id": "ext_4574299117",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4210481,
+   "lng": -71.0477821
+  },
+  {
+   "id": "ext_4574299113",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4211033,
+   "lng": -71.0478962
+  },
+  {
+   "id": "ext_4574299108",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4212277,
+   "lng": -71.0478865
+  },
+  {
+   "id": "ext_554250819",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4174727,
+   "lng": -71.053924
+  },
+  {
+   "id": "ext_2889709625",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4169665,
+   "lng": -71.0543246
+  },
+  {
+   "id": "ext_4902991096",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4165565,
+   "lng": -71.0541454
+  },
+  {
+   "id": "ext_2889709627",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4170431,
+   "lng": -71.0544322
+  },
+  {
+   "id": "ext_4207463821",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.417802,
+   "lng": -71.0468196
+  },
+  {
+   "id": "ext_14023051620",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4181993,
+   "lng": -71.0477463
+  },
+  {
+   "id": "ext_554250840",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4182069,
+   "lng": -71.0479356
+  },
+  {
+   "id": "ext_554250890",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4165208,
+   "lng": -71.0550908
+  },
+  {
+   "id": "ext_1845872638",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.416577,
+   "lng": -71.0549096
+  },
+  {
+   "id": "ext_10880772258",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4179855,
+   "lng": -71.0541034
+  },
+  {
+   "id": "ext_14014964211",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4182748,
+   "lng": -71.0531194
+  },
+  {
+   "id": "ext_554250910",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4166144,
+   "lng": -71.0551745
+  },
+  {
+   "id": "ext_2889709630",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4174831,
+   "lng": -71.0551809
+  },
+  {
+   "id": "ext_2889709631",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4177297,
+   "lng": -71.0553866
+  },
+  {
+   "id": "ext_2889709633",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4181432,
+   "lng": -71.0555353
+  },
+  {
+   "id": "ext_2889709634",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.418386,
+   "lng": -71.0557068
+  },
+  {
+   "id": "ext_2889709636",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4187312,
+   "lng": -71.056347
+  },
+  {
+   "id": "ext_2889709638",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4189971,
+   "lng": -71.0564279
+  },
+  {
+   "id": "ext_2934252907",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4185856,
+   "lng": -71.0509201
+  },
+  {
+   "id": "ext_2920343873",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4194603,
+   "lng": -71.0518172
+  },
+  {
+   "id": "ext_7002580722",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4194831,
+   "lng": -71.0555475
+  },
+  {
+   "id": "ext_2886003062",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4188402,
+   "lng": -71.0571794
+  },
+  {
+   "id": "ext_7002580736",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4195789,
+   "lng": -71.0555722
+  },
+  {
+   "id": "ext_554250969",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4196411,
+   "lng": -71.0555194
+  },
+  {
+   "id": "ext_7002580733",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4194252,
+   "lng": -71.055367
+  },
+  {
+   "id": "ext_12729364135",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.41948,
+   "lng": -71.0552295
+  },
+  {
+   "id": "ext_7002580731",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4195876,
+   "lng": -71.0552053
+  },
+  {
+   "id": "ext_2922286215",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4217001,
+   "lng": -71.0576981
+  },
+  {
+   "id": "ext_4673804062",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4210222,
+   "lng": -71.0571435
+  },
+  {
+   "id": "ext_554250966",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4198786,
+   "lng": -71.0558844
+  },
+  {
+   "id": "ext_8960230484",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4210765,
+   "lng": -71.0570153
+  },
+  {
+   "id": "ext_2886003056",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4196742,
+   "lng": -71.0554253
+  },
+  {
+   "id": "ext_838142098",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4165745,
+   "lng": -71.0573542
+  },
+  {
+   "id": "ext_838142097",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4167845,
+   "lng": -71.0570799
+  },
+  {
+   "id": "ext_838142780",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4170148,
+   "lng": -71.0576611
+  },
+  {
+   "id": "ext_2886003049",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.421748,
+   "lng": -71.0536462
+  },
+  {
+   "id": "ext_2886003050",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4215527,
+   "lng": -71.0536602
+  },
+  {
+   "id": "ext_4659803157",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4214843,
+   "lng": -71.0538173
+  },
+  {
+   "id": "ext_2886003051",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4214741,
+   "lng": -71.0539307
+  },
+  {
+   "id": "ext_2886003052",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4215451,
+   "lng": -71.0541537
+  },
+  {
+   "id": "ext_2886003053",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4214934,
+   "lng": -71.0543079
+  },
+  {
+   "id": "ext_2922286212",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4199635,
+   "lng": -71.0553115
+  },
+  {
+   "id": "ext_7002580743",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4214546,
+   "lng": -71.0537324
+  },
+  {
+   "id": "ext_2886003068",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4177291,
+   "lng": -71.0590463
+  },
+  {
+   "id": "ext_2886003071",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4174972,
+   "lng": -71.0587254
+  },
+  {
+   "id": "ext_9989419280",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4177589,
+   "lng": -71.0588126
+  },
+  {
+   "id": "ext_850641890",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4177219,
+   "lng": -71.0596357
+  },
+  {
+   "id": "ext_2886003064",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4183944,
+   "lng": -71.0581675
+  },
+  {
+   "id": "ext_850648276",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4181217,
+   "lng": -71.0599789
+  },
+  {
+   "id": "ext_850645596",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184146,
+   "lng": -71.060119
+  },
+  {
+   "id": "ext_4207489242",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4175684,
+   "lng": -71.0601891
+  },
+  {
+   "id": "ext_4902991097",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4164651,
+   "lng": -71.0541333
+  },
+  {
+   "id": "ext_12880179674",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4186093,
+   "lng": -71.0574904
+  },
+  {
+   "id": "ext_7103542721",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4193005,
+   "lng": -71.0556539
+  },
+  {
+   "id": "ext_7103542727",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4193136,
+   "lng": -71.0545631
+  },
+  {
+   "id": "ext_2920343865",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184862,
+   "lng": -71.0484061
+  },
+  {
+   "id": "ext_2920343850",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4193144,
+   "lng": -71.049395
+  },
+  {
+   "id": "ext_2920343852",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.418793,
+   "lng": -71.0497651
+  },
+  {
+   "id": "ext_2920343853",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4186845,
+   "lng": -71.0496297
+  },
+  {
+   "id": "ext_2920343867",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4188705,
+   "lng": -71.0492374
+  },
+  {
+   "id": "ext_2920343863",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.418232,
+   "lng": -71.0482614
+  },
+  {
+   "id": "ext_2934343017",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4193878,
+   "lng": -71.0509609
+  },
+  {
+   "id": "ext_14023063204",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4194979,
+   "lng": -71.0519071
+  },
+  {
+   "id": "ext_2920343875",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184397,
+   "lng": -71.0530107
+  },
+  {
+   "id": "ext_12880168446",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4187829,
+   "lng": -71.0531887
+  },
+  {
+   "id": "ext_12880168445",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4190598,
+   "lng": -71.0540709
+  },
+  {
+   "id": "ext_2934251994",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4195802,
+   "lng": -71.0543139
+  },
+  {
+   "id": "ext_9496483239",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4195448,
+   "lng": -71.0542189
+  },
+  {
+   "id": "ext_2934251995",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4192899,
+   "lng": -71.0536679
+  },
+  {
+   "id": "ext_2934251996",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4192531,
+   "lng": -71.0534954
+  },
+  {
+   "id": "ext_2934251997",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4192858,
+   "lng": -71.0533475
+  },
+  {
+   "id": "ext_2934251999",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4196048,
+   "lng": -71.0530455
+  },
+  {
+   "id": "ext_2934252913",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4195562,
+   "lng": -71.0513485
+  },
+  {
+   "id": "ext_2934343020",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4199353,
+   "lng": -71.0504043
+  },
+  {
+   "id": "ext_2934343018",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4201155,
+   "lng": -71.0502211
+  },
+  {
+   "id": "ext_2934343019",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.419746,
+   "lng": -71.0493568
+  },
+  {
+   "id": "ext_2934343021",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4202122,
+   "lng": -71.0510562
+  },
+  {
+   "id": "ext_14023063218",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4196766,
+   "lng": -71.0515891
+  },
+  {
+   "id": "ext_14023041800",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4202453,
+   "lng": -71.0511237
+  },
+  {
+   "id": "ext_1845872641",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4201888,
+   "lng": -71.0582064
+  },
+  {
+   "id": "ext_9989415600",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4199049,
+   "lng": -71.0587415
+  },
+  {
+   "id": "ext_9989415564",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4195337,
+   "lng": -71.0590616
+  },
+  {
+   "id": "ext_12525162431",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4186884,
+   "lng": -71.0575677
+  },
+  {
+   "id": "ext_9989415593",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4185404,
+   "lng": -71.0579261
+  },
+  {
+   "id": "ext_9989415592",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184496,
+   "lng": -71.0581622
+  },
+  {
+   "id": "ext_9989415565",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4194145,
+   "lng": -71.0587388
+  },
+  {
+   "id": "ext_9989415599",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4183063,
+   "lng": -71.0585873
+  },
+  {
+   "id": "ext_4207548650",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4190816,
+   "lng": -71.0592364
+  },
+  {
+   "id": "ext_4207548651",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4191012,
+   "lng": -71.0594617
+  },
+  {
+   "id": "ext_4207548648",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4188697,
+   "lng": -71.0597675
+  },
+  {
+   "id": "ext_4574322563",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4209226,
+   "lng": -71.048199
+  },
+  {
+   "id": "ext_4574322564",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4209407,
+   "lng": -71.0482421
+  },
+  {
+   "id": "ext_4574322543",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4208562,
+   "lng": -71.0487243
+  },
+  {
+   "id": "ext_4574322537",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4215538,
+   "lng": -71.0491022
+  },
+  {
+   "id": "ext_4574322536",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4216457,
+   "lng": -71.049263
+  },
+  {
+   "id": "ext_4574322534",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4217479,
+   "lng": -71.049787
+  },
+  {
+   "id": "ext_4574322581",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.421648,
+   "lng": -71.0499055
+  },
+  {
+   "id": "ext_4574322586",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4211311,
+   "lng": -71.0501199
+  },
+  {
+   "id": "ext_4574322588",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4208805,
+   "lng": -71.0500355
+  },
+  {
+   "id": "ext_4574322790",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4206823,
+   "lng": -71.0497652
+  },
+  {
+   "id": "ext_4574299137",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4205202,
+   "lng": -71.049807
+  },
+  {
+   "id": "ext_4574322544",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4207296,
+   "lng": -71.0486682
+  },
+  {
+   "id": "ext_4574322546",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4206054,
+   "lng": -71.0483989
+  },
+  {
+   "id": "ext_4574322548",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4205235,
+   "lng": -71.0480547
+  },
+  {
+   "id": "ext_4574322554",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4197647,
+   "lng": -71.0475097
+  },
+  {
+   "id": "ext_4574322558",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4192858,
+   "lng": -71.0469671
+  },
+  {
+   "id": "ext_4574322560",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4187794,
+   "lng": -71.0467997
+  },
+  {
+   "id": "ext_4574322572",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4208684,
+   "lng": -71.0486623
+  },
+  {
+   "id": "ext_4574322573",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4208352,
+   "lng": -71.0488349
+  },
+  {
+   "id": "ext_4574322579",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4203801,
+   "lng": -71.0494152
+  },
+  {
+   "id": "ext_4574322578",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4205443,
+   "lng": -71.0492097
+  },
+  {
+   "id": "ext_4673804080",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4212533,
+   "lng": -71.0566923
+  },
+  {
+   "id": "ext_4673804079",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4212444,
+   "lng": -71.0572368
+  },
+  {
+   "id": "ext_4673804109",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4215775,
+   "lng": -71.0574891
+  },
+  {
+   "id": "ext_4673804039",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4203401,
+   "lng": -71.0562417
+  },
+  {
+   "id": "ext_4673804028",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4199514,
+   "lng": -71.0557887
+  },
+  {
+   "id": "ext_4673804026",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.419799,
+   "lng": -71.0555309
+  },
+  {
+   "id": "ext_4673804055",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4208653,
+   "lng": -71.0549435
+  },
+  {
+   "id": "ext_4673804093",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4213957,
+   "lng": -71.0565796
+  },
+  {
+   "id": "ext_4673804099",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4214812,
+   "lng": -71.0563463
+  },
+  {
+   "id": "ext_4673804076",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4212017,
+   "lng": -71.0565743
+  },
+  {
+   "id": "ext_4673804083",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4212693,
+   "lng": -71.0562149
+  },
+  {
+   "id": "ext_4673804117",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4216627,
+   "lng": -71.0563651
+  },
+  {
+   "id": "ext_4673804110",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4215826,
+   "lng": -71.0549918
+  },
+  {
+   "id": "ext_4673804089",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4213548,
+   "lng": -71.0546431
+  },
+  {
+   "id": "ext_4673804084",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4212764,
+   "lng": -71.0546109
+  },
+  {
+   "id": "ext_4673804094",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.42141,
+   "lng": -71.0563597
+  },
+  {
+   "id": "ext_7103542732",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4196962,
+   "lng": -71.0529451
+  },
+  {
+   "id": "ext_2920343876",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4196097,
+   "lng": -71.0516557
+  },
+  {
+   "id": "ext_14023041799",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4195083,
+   "lng": -71.0518574
+  },
+  {
+   "id": "ext_14023041781",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4196445,
+   "lng": -71.0517277
+  },
+  {
+   "id": "ext_14023063211",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4197097,
+   "lng": -71.0516622
+  },
+  {
+   "id": "ext_12880179673",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184613,
+   "lng": -71.0578513
+  },
+  {
+   "id": "ext_9496483235",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4202527,
+   "lng": -71.0532005
+  },
+  {
+   "id": "ext_12525162432",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4178927,
+   "lng": -71.0568406
+  },
+  {
+   "id": "ext_12525162433",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4176241,
+   "lng": -71.0570918
+  },
+  {
+   "id": "ext_13304527363",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4173296,
+   "lng": -71.0564044
+  },
+  {
+   "id": "ext_13304527364",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4174493,
+   "lng": -71.0561037
+  },
+  {
+   "id": "ext_3139419527",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4175459,
+   "lng": -71.0560157
+  },
+  {
+   "id": "ext_14014964209",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4184188,
+   "lng": -71.0534558
+  },
+  {
+   "id": "ext_14023063207",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4197186,
+   "lng": -71.0519134
+  },
+  {
+   "id": "ext_2920343872",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4197509,
+   "lng": -71.0519944
+  },
+  {
+   "id": "ext_14023063219",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4198913,
+   "lng": -71.0518312
+  },
+  {
+   "id": "ext_4574322565",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4208895,
+   "lng": -71.0483171
+  },
+  {
+   "id": "ext_4574322566",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4209181,
+   "lng": -71.0483534
+  },
+  {
+   "id": "ext_4574322567",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4208624,
+   "lng": -71.048392
+  },
+  {
+   "id": "ext_4574322575",
+   "name": "Chemin extérieur",
+   "type": "couloir",
+   "floor": "1",
+   "lat": 48.4207674,
+   "lng": -71.0490189
+  },
+  {
+   "id": "pav_a",
+   "name": "Pavillon des arts",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.4193657,
+   "lng": -71.0525636,
+   "pavilion": "A",
+   "keywords": [
+    "pavillon A"
+   ]
+  },
+  {
+   "id": "pav_b",
+   "name": "Pavillon de recherche sur le bois",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.4185854,
+   "lng": -71.0482471,
+   "pavilion": "B",
+   "keywords": [
+    "pavillon B"
+   ]
+  },
+  {
+   "id": "pav_f",
+   "name": "Pavillon de recherche forestière",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.4190125,
+   "lng": -71.0491855,
+   "pavilion": "F",
+   "keywords": [
+    "pavillon F"
+   ]
+  },
+  {
+   "id": "pav_g",
+   "name": "Pavillon de recherche sur le givrage",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.4197647,
+   "lng": -71.0536183,
+   "pavilion": "G",
+   "keywords": [
+    "pavillon G"
+   ]
+  },
+  {
+   "id": "pav_k",
+   "name": "Pavillon de la culture des peuples autochtones Rio Tinto",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.4205084,
+   "lng": -71.0516697,
+   "pavilion": "K",
+   "keywords": [
+    "pavillon K"
+   ]
+  },
+  {
+   "id": "pav_m",
+   "name": "Aréna et terrain synthétique",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.4186709,
+   "lng": -71.0502591,
+   "pavilion": "M",
+   "keywords": [
+    "pavillon M"
+   ]
+  },
+  {
+   "id": "pav_r",
+   "name": "Pavillon Parc technologique",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.4176331,
+   "lng": -71.0533457,
+   "pavilion": "R",
+   "keywords": [
+    "pavillon R"
+   ]
+  },
+  {
+   "id": "pav_s",
+   "name": "Pavillon sportif",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.4190366,
+   "lng": -71.0499287,
+   "pavilion": "S",
+   "keywords": [
+    "pavillon S"
+   ]
+  },
+  {
+   "id": "pav_t",
+   "name": "Pavillon Rio Tinto, Laboratoire CURAL",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.4182151,
+   "lng": -71.0528089,
+   "pavilion": "T",
+   "keywords": [
+    "pavillon T"
+   ]
+  },
+  {
+   "id": "pav_u",
+   "name": "Pavillon Promotion Saguenay",
+   "type": "salle",
+   "floor": "1",
+   "lat": 48.417654,
+   "lng": -71.0520226,
+   "pavilion": "U",
+   "keywords": [
+    "pavillon U"
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "ext_path_1",
+   "startNode": "ext_2934344005",
+   "endNode": "ext_2934344006",
+   "type": "outdoor",
+   "distance": "43.56",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_2",
+   "startNode": "ext_554250873",
+   "endNode": "ext_7103573887",
+   "type": "outdoor",
+   "distance": "101.03",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_3",
+   "startNode": "ext_7103573887",
+   "endNode": "ext_7103573890",
+   "type": "outdoor",
+   "distance": "12.73",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_4",
+   "startNode": "ext_7103573890",
+   "endNode": "ext_7002580726",
+   "type": "outdoor",
+   "distance": "211.36",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_5",
+   "startNode": "ext_554250873",
+   "endNode": "ext_2934344006",
+   "type": "outdoor",
+   "distance": "43.38",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_6",
+   "startNode": "ext_2954078455",
+   "endNode": "ext_2934344004",
+   "type": "outdoor",
+   "distance": "42.40",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_7",
+   "startNode": "ext_2954078455",
+   "endNode": "ext_2934344006",
+   "type": "outdoor",
+   "distance": "19.29",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_8",
+   "startNode": "ext_2934344008",
+   "endNode": "ext_2934344007",
+   "type": "outdoor",
+   "distance": "27.03",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_9",
+   "startNode": "ext_4199164187",
+   "endNode": "ext_4199164186",
+   "type": "outdoor",
+   "distance": "15.02",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_10",
+   "startNode": "ext_4199164186",
+   "endNode": "ext_4574322557",
+   "type": "outdoor",
+   "distance": "85.43",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_11",
+   "startNode": "ext_4199164187",
+   "endNode": "ext_2920343846",
+   "type": "outdoor",
+   "distance": "4.32",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_12",
+   "startNode": "ext_2920343848",
+   "endNode": "ext_2920343846",
+   "type": "outdoor",
+   "distance": "86.71",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_13",
+   "startNode": "ext_2920343848",
+   "endNode": "ext_2920343849",
+   "type": "outdoor",
+   "distance": "31.83",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_14",
+   "startNode": "ext_9496483241",
+   "endNode": "ext_9496483238",
+   "type": "outdoor",
+   "distance": "13.58",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_15",
+   "startNode": "ext_2934344004",
+   "endNode": "ext_554250920",
+   "type": "outdoor",
+   "distance": "54.13",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_16",
+   "startNode": "ext_2920343857",
+   "endNode": "ext_2920343855",
+   "type": "outdoor",
+   "distance": "29.02",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_17",
+   "startNode": "ext_2920343855",
+   "endNode": "ext_2920343851",
+   "type": "outdoor",
+   "distance": "19.79",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_18",
+   "startNode": "ext_2920343857",
+   "endNode": "ext_2920343859",
+   "type": "outdoor",
+   "distance": "42.68",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_19",
+   "startNode": "ext_2920343859",
+   "endNode": "ext_2934252984",
+   "type": "outdoor",
+   "distance": "20.12",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_20",
+   "startNode": "ext_10880772259",
+   "endNode": "ext_554250817",
+   "type": "outdoor",
+   "distance": "38.72",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_21",
+   "startNode": "ext_10880772259",
+   "endNode": "ext_2229182243",
+   "type": "outdoor",
+   "distance": "82.05",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_22",
+   "startNode": "ext_10880772259",
+   "endNode": "ext_554250902",
+   "type": "outdoor",
+   "distance": "9.51",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_23",
+   "startNode": "ext_2920343870",
+   "endNode": "ext_2920343851",
+   "type": "outdoor",
+   "distance": "13.89",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_24",
+   "startNode": "ext_2920343870",
+   "endNode": "ext_2920343871",
+   "type": "outdoor",
+   "distance": "34.59",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_25",
+   "startNode": "ext_2229182243",
+   "endNode": "ext_507962386",
+   "type": "outdoor",
+   "distance": "17.16",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_26",
+   "startNode": "ext_2889709648",
+   "endNode": "ext_2889709647",
+   "type": "outdoor",
+   "distance": "39.98",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_27",
+   "startNode": "ext_2889709647",
+   "endNode": "ext_554250814",
+   "type": "outdoor",
+   "distance": "71.19",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_28",
+   "startNode": "ext_2889709648",
+   "endNode": "ext_2889709650",
+   "type": "outdoor",
+   "distance": "46.20",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_29",
+   "startNode": "ext_507962259",
+   "endNode": "ext_554250784",
+   "type": "outdoor",
+   "distance": "45.18",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_30",
+   "startNode": "ext_554250784",
+   "endNode": "ext_554250783",
+   "type": "outdoor",
+   "distance": "35.03",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_31",
+   "startNode": "ext_507962386",
+   "endNode": "ext_2889709650",
+   "type": "outdoor",
+   "distance": "90.61",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_32",
+   "startNode": "ext_507962386",
+   "endNode": "ext_2934252906",
+   "type": "outdoor",
+   "distance": "88.24",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_33",
+   "startNode": "ext_507962386",
+   "endNode": "ext_2934252912",
+   "type": "outdoor",
+   "distance": "29.66",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_34",
+   "startNode": "ext_507962386",
+   "endNode": "ext_12880168444",
+   "type": "outdoor",
+   "distance": "10.95",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_35",
+   "startNode": "ext_507962386",
+   "endNode": "ext_2229182375",
+   "type": "outdoor",
+   "distance": "11.39",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_36",
+   "startNode": "ext_2889709650",
+   "endNode": "ext_2934252910",
+   "type": "outdoor",
+   "distance": "23.97",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_37",
+   "startNode": "ext_2934252910",
+   "endNode": "ext_554250805",
+   "type": "outdoor",
+   "distance": "60.70",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_38",
+   "startNode": "ext_2934252910",
+   "endNode": "ext_2934252984",
+   "type": "outdoor",
+   "distance": "72.89",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_39",
+   "startNode": "ext_554250805",
+   "endNode": "ext_14288966372",
+   "type": "outdoor",
+   "distance": "68.07",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_40",
+   "startNode": "ext_554250805",
+   "endNode": "ext_554250807",
+   "type": "outdoor",
+   "distance": "95.16",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_41",
+   "startNode": "ext_554250807",
+   "endNode": "ext_554250809",
+   "type": "outdoor",
+   "distance": "19.89",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_42",
+   "startNode": "ext_554250809",
+   "endNode": "ext_554250810",
+   "type": "outdoor",
+   "distance": "53.17",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_43",
+   "startNode": "ext_554250810",
+   "endNode": "ext_554250811",
+   "type": "outdoor",
+   "distance": "8.24",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_44",
+   "startNode": "ext_554250811",
+   "endNode": "ext_554250814",
+   "type": "outdoor",
+   "distance": "68.86",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_45",
+   "startNode": "ext_14288966372",
+   "endNode": "ext_14288966376",
+   "type": "outdoor",
+   "distance": "31.67",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_46",
+   "startNode": "ext_14288966372",
+   "endNode": "ext_14288966375",
+   "type": "outdoor",
+   "distance": "101.02",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_47",
+   "startNode": "ext_14288966376",
+   "endNode": "ext_2014579986",
+   "type": "outdoor",
+   "distance": "46.72",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_48",
+   "startNode": "ext_14288966376",
+   "endNode": "ext_14288966377",
+   "type": "outdoor",
+   "distance": "54.84",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_49",
+   "startNode": "ext_2014579986",
+   "endNode": "ext_554250847",
+   "type": "outdoor",
+   "distance": "79.23",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_50",
+   "startNode": "ext_554250847",
+   "endNode": "ext_4361307800",
+   "type": "outdoor",
+   "distance": "186.91",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_51",
+   "startNode": "ext_2014579986",
+   "endNode": "ext_4207418841",
+   "type": "outdoor",
+   "distance": "14.40",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_52",
+   "startNode": "ext_4207418841",
+   "endNode": "ext_2920343861",
+   "type": "outdoor",
+   "distance": "152.78",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_53",
+   "startNode": "ext_554250783",
+   "endNode": "ext_4574299120",
+   "type": "outdoor",
+   "distance": "25.18",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_54",
+   "startNode": "ext_4574299120",
+   "endNode": "ext_4574299117",
+   "type": "outdoor",
+   "distance": "9.99",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_55",
+   "startNode": "ext_4574299117",
+   "endNode": "ext_4574299113",
+   "type": "outdoor",
+   "distance": "10.42",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_56",
+   "startNode": "ext_554250783",
+   "endNode": "ext_4574299108",
+   "type": "outdoor",
+   "distance": "21.59",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_57",
+   "startNode": "ext_4574299108",
+   "endNode": "ext_4574299113",
+   "type": "outdoor",
+   "distance": "13.85",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_58",
+   "startNode": "ext_554250814",
+   "endNode": "ext_554250817",
+   "type": "outdoor",
+   "distance": "60.69",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_59",
+   "startNode": "ext_554250817",
+   "endNode": "ext_554250819",
+   "type": "outdoor",
+   "distance": "9.06",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_60",
+   "startNode": "ext_554250817",
+   "endNode": "ext_2889709625",
+   "type": "outdoor",
+   "distance": "63.06",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_61",
+   "startNode": "ext_554250817",
+   "endNode": "ext_4902991096",
+   "type": "outdoor",
+   "distance": "99.55",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_62",
+   "startNode": "ext_554250819",
+   "endNode": "ext_554250902",
+   "type": "outdoor",
+   "distance": "38.92",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_63",
+   "startNode": "ext_554250819",
+   "endNode": "ext_2889709627",
+   "type": "outdoor",
+   "distance": "60.73",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_64",
+   "startNode": "ext_4361307800",
+   "endNode": "ext_4207463821",
+   "type": "outdoor",
+   "distance": "12.91",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_65",
+   "startNode": "ext_4361307800",
+   "endNode": "ext_14023051620",
+   "type": "outdoor",
+   "distance": "68.50",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_66",
+   "startNode": "ext_14023051620",
+   "endNode": "ext_554250840",
+   "type": "outdoor",
+   "distance": "14.00",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_67",
+   "startNode": "ext_554250890",
+   "endNode": "ext_1845872638",
+   "type": "outdoor",
+   "distance": "14.76",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_68",
+   "startNode": "ext_1845872638",
+   "endNode": "ext_2889709625",
+   "type": "outdoor",
+   "distance": "61.15",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_69",
+   "startNode": "ext_2889709625",
+   "endNode": "ext_4902991096",
+   "type": "outdoor",
+   "distance": "47.47",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_70",
+   "startNode": "ext_554250902",
+   "endNode": "ext_10880772258",
+   "type": "outdoor",
+   "distance": "41.93",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_71",
+   "startNode": "ext_554250902",
+   "endNode": "ext_14014964211",
+   "type": "outdoor",
+   "distance": "68.24",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_72",
+   "startNode": "ext_2889709627",
+   "endNode": "ext_554250910",
+   "type": "outdoor",
+   "distance": "72.62",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_73",
+   "startNode": "ext_2889709627",
+   "endNode": "ext_2889709630",
+   "type": "outdoor",
+   "distance": "73.80",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_74",
+   "startNode": "ext_2889709630",
+   "endNode": "ext_2889709631",
+   "type": "outdoor",
+   "distance": "31.34",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_75",
+   "startNode": "ext_2889709631",
+   "endNode": "ext_2889709633",
+   "type": "outdoor",
+   "distance": "47.27",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_76",
+   "startNode": "ext_2889709633",
+   "endNode": "ext_2889709634",
+   "type": "outdoor",
+   "distance": "29.82",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_77",
+   "startNode": "ext_2889709634",
+   "endNode": "ext_2889709636",
+   "type": "outdoor",
+   "distance": "60.87",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_78",
+   "startNode": "ext_2889709636",
+   "endNode": "ext_2889709638",
+   "type": "outdoor",
+   "distance": "30.16",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_79",
+   "startNode": "ext_2934252906",
+   "endNode": "ext_2934252907",
+   "type": "outdoor",
+   "distance": "109.55",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_80",
+   "startNode": "ext_2934252906",
+   "endNode": "ext_2920343873",
+   "type": "outdoor",
+   "distance": "44.66",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_81",
+   "startNode": "ext_7002580722",
+   "endNode": "ext_2886003062",
+   "type": "outdoor",
+   "distance": "140.05",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_82",
+   "startNode": "ext_7002580722",
+   "endNode": "ext_7002580736",
+   "type": "outdoor",
+   "distance": "10.81",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_83",
+   "startNode": "ext_7002580736",
+   "endNode": "ext_554250969",
+   "type": "outdoor",
+   "distance": "7.94",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_84",
+   "startNode": "ext_7002580722",
+   "endNode": "ext_7002580733",
+   "type": "outdoor",
+   "distance": "14.79",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_85",
+   "startNode": "ext_7002580733",
+   "endNode": "ext_12729364135",
+   "type": "outdoor",
+   "distance": "11.84",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_86",
+   "startNode": "ext_12729364135",
+   "endNode": "ext_7002580731",
+   "type": "outdoor",
+   "distance": "12.10",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_87",
+   "startNode": "ext_7002580731",
+   "endNode": "ext_7002580726",
+   "type": "outdoor",
+   "distance": "15.71",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_88",
+   "startNode": "ext_2922286215",
+   "endNode": "ext_4673804062",
+   "type": "outdoor",
+   "distance": "85.77",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_89",
+   "startNode": "ext_4673804062",
+   "endNode": "ext_554250966",
+   "type": "outdoor",
+   "distance": "157.49",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_90",
+   "startNode": "ext_554250966",
+   "endNode": "ext_554250969",
+   "type": "outdoor",
+   "distance": "37.72",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_91",
+   "startNode": "ext_4673804062",
+   "endNode": "ext_8960230484",
+   "type": "outdoor",
+   "distance": "11.22",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_92",
+   "startNode": "ext_554250969",
+   "endNode": "ext_2886003056",
+   "type": "outdoor",
+   "distance": "7.86",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_93",
+   "startNode": "ext_838142098",
+   "endNode": "ext_838142097",
+   "type": "outdoor",
+   "distance": "30.90",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_94",
+   "startNode": "ext_838142097",
+   "endNode": "ext_838142780",
+   "type": "outdoor",
+   "distance": "49.96",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_95",
+   "startNode": "ext_2886003049",
+   "endNode": "ext_2886003050",
+   "type": "outdoor",
+   "distance": "21.74",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_96",
+   "startNode": "ext_2886003050",
+   "endNode": "ext_4659803157",
+   "type": "outdoor",
+   "distance": "13.87",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_97",
+   "startNode": "ext_4659803157",
+   "endNode": "ext_2886003051",
+   "type": "outdoor",
+   "distance": "8.44",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_98",
+   "startNode": "ext_2886003051",
+   "endNode": "ext_2886003052",
+   "type": "outdoor",
+   "distance": "18.25",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_99",
+   "startNode": "ext_2886003052",
+   "endNode": "ext_2886003053",
+   "type": "outdoor",
+   "distance": "12.75",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_100",
+   "startNode": "ext_2886003053",
+   "endNode": "ext_2922286212",
+   "type": "outdoor",
+   "distance": "185.54",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_101",
+   "startNode": "ext_2922286212",
+   "endNode": "ext_2886003056",
+   "type": "outdoor",
+   "distance": "33.25",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_102",
+   "startNode": "ext_4659803157",
+   "endNode": "ext_7002580743",
+   "type": "outdoor",
+   "distance": "7.08",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_103",
+   "startNode": "ext_2886003056",
+   "endNode": "ext_7002580726",
+   "type": "outdoor",
+   "distance": "4.01",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_104",
+   "startNode": "ext_2886003068",
+   "endNode": "ext_2886003071",
+   "type": "outdoor",
+   "distance": "35.01",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_105",
+   "startNode": "ext_2886003068",
+   "endNode": "ext_9989419280",
+   "type": "outdoor",
+   "distance": "17.56",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_106",
+   "startNode": "ext_2886003068",
+   "endNode": "ext_850641890",
+   "type": "outdoor",
+   "distance": "43.50",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_107",
+   "startNode": "ext_2886003071",
+   "endNode": "ext_838142780",
+   "type": "outdoor",
+   "distance": "95.11",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_108",
+   "startNode": "ext_2886003071",
+   "endNode": "ext_9989419280",
+   "type": "outdoor",
+   "distance": "29.80",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_109",
+   "startNode": "ext_9989419280",
+   "endNode": "ext_2886003064",
+   "type": "outdoor",
+   "distance": "85.21",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_110",
+   "startNode": "ext_850641890",
+   "endNode": "ext_850648276",
+   "type": "outdoor",
+   "distance": "51.16",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_111",
+   "startNode": "ext_850648276",
+   "endNode": "ext_850645596",
+   "type": "outdoor",
+   "distance": "34.17",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_112",
+   "startNode": "ext_850641890",
+   "endNode": "ext_4207489242",
+   "type": "outdoor",
+   "distance": "44.26",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_113",
+   "startNode": "ext_4902991097",
+   "endNode": "ext_4902991096",
+   "type": "outdoor",
+   "distance": "10.20",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_114",
+   "startNode": "ext_2889709638",
+   "endNode": "ext_12880179674",
+   "type": "outdoor",
+   "distance": "89.49",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_115",
+   "startNode": "ext_2889709638",
+   "endNode": "ext_7103542721",
+   "type": "outdoor",
+   "distance": "66.34",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_116",
+   "startNode": "ext_7103542721",
+   "endNode": "ext_7103542727",
+   "type": "outdoor",
+   "distance": "80.51",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_117",
+   "startNode": "ext_554250840",
+   "endNode": "ext_2920343846",
+   "type": "outdoor",
+   "distance": "43.79",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_118",
+   "startNode": "ext_554250840",
+   "endNode": "ext_2920343861",
+   "type": "outdoor",
+   "distance": "15.16",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_119",
+   "startNode": "ext_2920343846",
+   "endNode": "ext_2920343865",
+   "type": "outdoor",
+   "distance": "13.26",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_120",
+   "startNode": "ext_2920343849",
+   "endNode": "ext_2920343850",
+   "type": "outdoor",
+   "distance": "23.15",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_121",
+   "startNode": "ext_2920343849",
+   "endNode": "ext_2920343851",
+   "type": "outdoor",
+   "distance": "29.84",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_122",
+   "startNode": "ext_2920343851",
+   "endNode": "ext_2920343852",
+   "type": "outdoor",
+   "distance": "15.22",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_123",
+   "startNode": "ext_2920343852",
+   "endNode": "ext_2920343853",
+   "type": "outdoor",
+   "distance": "15.67",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_124",
+   "startNode": "ext_2920343851",
+   "endNode": "ext_2920343867",
+   "type": "outdoor",
+   "distance": "42.84",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_125",
+   "startNode": "ext_2920343867",
+   "endNode": "ext_2920343865",
+   "type": "outdoor",
+   "distance": "74.76",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_126",
+   "startNode": "ext_2920343861",
+   "endNode": "ext_2920343863",
+   "type": "outdoor",
+   "distance": "16.04",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_127",
+   "startNode": "ext_2920343863",
+   "endNode": "ext_2920343865",
+   "type": "outdoor",
+   "distance": "30.22",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_128",
+   "startNode": "ext_2920343871",
+   "endNode": "ext_2934252907",
+   "type": "outdoor",
+   "distance": "73.09",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_129",
+   "startNode": "ext_2920343871",
+   "endNode": "ext_2934343017",
+   "type": "outdoor",
+   "distance": "50.69",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_130",
+   "startNode": "ext_2934344007",
+   "endNode": "ext_14023063204",
+   "type": "outdoor",
+   "distance": "37.69",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_131",
+   "startNode": "ext_2934344007",
+   "endNode": "ext_12880168444",
+   "type": "outdoor",
+   "distance": "87.62",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_132",
+   "startNode": "ext_12880168444",
+   "endNode": "ext_2920343875",
+   "type": "outdoor",
+   "distance": "17.94",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_133",
+   "startNode": "ext_2920343875",
+   "endNode": "ext_2229182375",
+   "type": "outdoor",
+   "distance": "3.70",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_134",
+   "startNode": "ext_12880168444",
+   "endNode": "ext_12880168446",
+   "type": "outdoor",
+   "distance": "32.60",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_135",
+   "startNode": "ext_12880168446",
+   "endNode": "ext_12880168445",
+   "type": "outdoor",
+   "distance": "72.02",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_136",
+   "startNode": "ext_12880168445",
+   "endNode": "ext_7103542727",
+   "type": "outdoor",
+   "distance": "46.00",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_137",
+   "startNode": "ext_2229182375",
+   "endNode": "ext_14014964211",
+   "type": "outdoor",
+   "distance": "19.48",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_138",
+   "startNode": "ext_2934251994",
+   "endNode": "ext_9496483239",
+   "type": "outdoor",
+   "distance": "8.04",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_139",
+   "startNode": "ext_9496483239",
+   "endNode": "ext_2934251995",
+   "type": "outdoor",
+   "distance": "49.57",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_140",
+   "startNode": "ext_2934251995",
+   "endNode": "ext_2934251996",
+   "type": "outdoor",
+   "distance": "13.37",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_141",
+   "startNode": "ext_2934251996",
+   "endNode": "ext_2934251997",
+   "type": "outdoor",
+   "distance": "11.50",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_142",
+   "startNode": "ext_2934251997",
+   "endNode": "ext_2934251999",
+   "type": "outdoor",
+   "distance": "41.89",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_143",
+   "startNode": "ext_9496483239",
+   "endNode": "ext_9496483238",
+   "type": "outdoor",
+   "distance": "45.82",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_144",
+   "startNode": "ext_9496483239",
+   "endNode": "ext_7103542727",
+   "type": "outdoor",
+   "distance": "36.14",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_145",
+   "startNode": "ext_2934252907",
+   "endNode": "ext_2934252984",
+   "type": "outdoor",
+   "distance": "16.69",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_146",
+   "startNode": "ext_2934343017",
+   "endNode": "ext_2934252913",
+   "type": "outdoor",
+   "distance": "34.19",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_147",
+   "startNode": "ext_2934343017",
+   "endNode": "ext_2934343020",
+   "type": "outdoor",
+   "distance": "73.44",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_148",
+   "startNode": "ext_2934343020",
+   "endNode": "ext_2934343018",
+   "type": "outdoor",
+   "distance": "24.17",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_149",
+   "startNode": "ext_2934343018",
+   "endNode": "ext_2934343019",
+   "type": "outdoor",
+   "distance": "75.87",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_150",
+   "startNode": "ext_2934343020",
+   "endNode": "ext_2934343021",
+   "type": "outdoor",
+   "distance": "57.12",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_151",
+   "startNode": "ext_2934343021",
+   "endNode": "ext_14023063218",
+   "type": "outdoor",
+   "distance": "71.37",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_152",
+   "startNode": "ext_2934343021",
+   "endNode": "ext_554250920",
+   "type": "outdoor",
+   "distance": "15.10",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_153",
+   "startNode": "ext_2934343021",
+   "endNode": "ext_14023041800",
+   "type": "outdoor",
+   "distance": "6.19",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_154",
+   "startNode": "ext_1845872641",
+   "endNode": "ext_9989415600",
+   "type": "outdoor",
+   "distance": "50.56",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_155",
+   "startNode": "ext_9989415600",
+   "endNode": "ext_9989415564",
+   "type": "outdoor",
+   "distance": "47.56",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_156",
+   "startNode": "ext_12525162431",
+   "endNode": "ext_2886003062",
+   "type": "outdoor",
+   "distance": "33.26",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_157",
+   "startNode": "ext_12525162431",
+   "endNode": "ext_9989415593",
+   "type": "outdoor",
+   "distance": "31.15",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_158",
+   "startNode": "ext_12525162431",
+   "endNode": "ext_12880179674",
+   "type": "outdoor",
+   "distance": "10.48",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_159",
+   "startNode": "ext_9989415593",
+   "endNode": "ext_9989415592",
+   "type": "outdoor",
+   "distance": "20.14",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_160",
+   "startNode": "ext_9989415593",
+   "endNode": "ext_9989415565",
+   "type": "outdoor",
+   "distance": "114.21",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_161",
+   "startNode": "ext_9989415565",
+   "endNode": "ext_9989415564",
+   "type": "outdoor",
+   "distance": "27.26",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_162",
+   "startNode": "ext_9989415592",
+   "endNode": "ext_9989415599",
+   "type": "outdoor",
+   "distance": "35.19",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_163",
+   "startNode": "ext_9989415599",
+   "endNode": "ext_4207548650",
+   "type": "outdoor",
+   "distance": "98.62",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_164",
+   "startNode": "ext_4207548650",
+   "endNode": "ext_4207548651",
+   "type": "outdoor",
+   "distance": "16.77",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_165",
+   "startNode": "ext_9989415592",
+   "endNode": "ext_2886003064",
+   "type": "outdoor",
+   "distance": "6.15",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_166",
+   "startNode": "ext_4207548651",
+   "endNode": "ext_9989415564",
+   "type": "outdoor",
+   "distance": "56.43",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_167",
+   "startNode": "ext_4207548651",
+   "endNode": "ext_4207548648",
+   "type": "outdoor",
+   "distance": "34.23",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_168",
+   "startNode": "ext_4574299113",
+   "endNode": "ext_4574322563",
+   "type": "outdoor",
+   "distance": "30.05",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_169",
+   "startNode": "ext_4574322563",
+   "endNode": "ext_4574322564",
+   "type": "outdoor",
+   "distance": "3.76",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_170",
+   "startNode": "ext_4574322543",
+   "endNode": "ext_4574322537",
+   "type": "outdoor",
+   "distance": "82.43",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_171",
+   "startNode": "ext_4574322537",
+   "endNode": "ext_4574322536",
+   "type": "outdoor",
+   "distance": "15.66",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_172",
+   "startNode": "ext_4574322536",
+   "endNode": "ext_4574322534",
+   "type": "outdoor",
+   "distance": "40.30",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_173",
+   "startNode": "ext_4574322534",
+   "endNode": "ext_4574322581",
+   "type": "outdoor",
+   "distance": "14.14",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_174",
+   "startNode": "ext_4574322581",
+   "endNode": "ext_4574322586",
+   "type": "outdoor",
+   "distance": "59.61",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_175",
+   "startNode": "ext_4574322586",
+   "endNode": "ext_4574322588",
+   "type": "outdoor",
+   "distance": "28.55",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_176",
+   "startNode": "ext_4574322588",
+   "endNode": "ext_4574322790",
+   "type": "outdoor",
+   "distance": "29.73",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_177",
+   "startNode": "ext_4574322790",
+   "endNode": "ext_4574299137",
+   "type": "outdoor",
+   "distance": "18.29",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_178",
+   "startNode": "ext_4574322543",
+   "endNode": "ext_4574322544",
+   "type": "outdoor",
+   "distance": "14.67",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_179",
+   "startNode": "ext_4574322544",
+   "endNode": "ext_4574322546",
+   "type": "outdoor",
+   "distance": "24.20",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_180",
+   "startNode": "ext_4574322546",
+   "endNode": "ext_4574322548",
+   "type": "outdoor",
+   "distance": "26.98",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_181",
+   "startNode": "ext_4574322548",
+   "endNode": "ext_4574322554",
+   "type": "outdoor",
+   "distance": "93.47",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_182",
+   "startNode": "ext_4574322554",
+   "endNode": "ext_4574322558",
+   "type": "outdoor",
+   "distance": "66.63",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_183",
+   "startNode": "ext_4574322558",
+   "endNode": "ext_4574322560",
+   "type": "outdoor",
+   "distance": "57.65",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_184",
+   "startNode": "ext_4574322560",
+   "endNode": "ext_4574322557",
+   "type": "outdoor",
+   "distance": "23.13",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_185",
+   "startNode": "ext_4574322543",
+   "endNode": "ext_4574322572",
+   "type": "outdoor",
+   "distance": "4.77",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_186",
+   "startNode": "ext_4574322543",
+   "endNode": "ext_4574322573",
+   "type": "outdoor",
+   "distance": "8.49",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_187",
+   "startNode": "ext_4574322579",
+   "endNode": "ext_4574322578",
+   "type": "outdoor",
+   "distance": "23.73",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_188",
+   "startNode": "ext_8960230484",
+   "endNode": "ext_4673804080",
+   "type": "outdoor",
+   "distance": "30.90",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_189",
+   "startNode": "ext_8960230484",
+   "endNode": "ext_4673804079",
+   "type": "outdoor",
+   "distance": "24.81",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_190",
+   "startNode": "ext_4673804079",
+   "endNode": "ext_4673804109",
+   "type": "outdoor",
+   "distance": "41.46",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_191",
+   "startNode": "ext_8960230484",
+   "endNode": "ext_4673804039",
+   "type": "outdoor",
+   "distance": "99.82",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_192",
+   "startNode": "ext_4673804039",
+   "endNode": "ext_4673804028",
+   "type": "outdoor",
+   "distance": "54.64",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_193",
+   "startNode": "ext_4673804028",
+   "endNode": "ext_4673804026",
+   "type": "outdoor",
+   "distance": "25.48",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_194",
+   "startNode": "ext_4673804026",
+   "endNode": "ext_4673804055",
+   "type": "outdoor",
+   "distance": "126.24",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_195",
+   "startNode": "ext_4673804080",
+   "endNode": "ext_4673804093",
+   "type": "outdoor",
+   "distance": "17.89",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_196",
+   "startNode": "ext_4673804093",
+   "endNode": "ext_4673804099",
+   "type": "outdoor",
+   "distance": "19.67",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_197",
+   "startNode": "ext_4673804080",
+   "endNode": "ext_4673804076",
+   "type": "outdoor",
+   "distance": "10.43",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_198",
+   "startNode": "ext_4673804076",
+   "endNode": "ext_4673804083",
+   "type": "outdoor",
+   "distance": "27.57",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_199",
+   "startNode": "ext_4673804099",
+   "endNode": "ext_4673804117",
+   "type": "outdoor",
+   "distance": "20.23",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_200",
+   "startNode": "ext_4673804099",
+   "endNode": "ext_4673804110",
+   "type": "outdoor",
+   "distance": "100.59",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_201",
+   "startNode": "ext_4673804110",
+   "endNode": "ext_4673804089",
+   "type": "outdoor",
+   "distance": "36.11",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_202",
+   "startNode": "ext_4673804089",
+   "endNode": "ext_4673804084",
+   "type": "outdoor",
+   "distance": "9.04",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_203",
+   "startNode": "ext_4673804084",
+   "endNode": "ext_4673804055",
+   "type": "outdoor",
+   "distance": "51.88",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_204",
+   "startNode": "ext_4673804099",
+   "endNode": "ext_4673804094",
+   "type": "outdoor",
+   "distance": "7.98",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_205",
+   "startNode": "ext_4673804094",
+   "endNode": "ext_4673804083",
+   "type": "outdoor",
+   "distance": "18.95",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_206",
+   "startNode": "ext_4673804055",
+   "endNode": "ext_4673804083",
+   "type": "outdoor",
+   "distance": "104.02",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_207",
+   "startNode": "ext_7103542732",
+   "endNode": "ext_2934251999",
+   "type": "outdoor",
+   "distance": "12.58",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_208",
+   "startNode": "ext_2920343873",
+   "endNode": "ext_2920343876",
+   "type": "outdoor",
+   "distance": "20.45",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_209",
+   "startNode": "ext_2920343873",
+   "endNode": "ext_14023041799",
+   "type": "outdoor",
+   "distance": "6.11",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_210",
+   "startNode": "ext_2920343873",
+   "endNode": "ext_14023063204",
+   "type": "outdoor",
+   "distance": "7.84",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_211",
+   "startNode": "ext_2920343876",
+   "endNode": "ext_14023063218",
+   "type": "outdoor",
+   "distance": "8.92",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_212",
+   "startNode": "ext_2920343876",
+   "endNode": "ext_2934252913",
+   "type": "outdoor",
+   "distance": "23.44",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_213",
+   "startNode": "ext_2920343876",
+   "endNode": "ext_14023041781",
+   "type": "outdoor",
+   "distance": "6.57",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_214",
+   "startNode": "ext_14023063218",
+   "endNode": "ext_14023063211",
+   "type": "outdoor",
+   "distance": "6.53",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_215",
+   "startNode": "ext_554250920",
+   "endNode": "ext_14023041800",
+   "type": "outdoor",
+   "distance": "15.27",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_216",
+   "startNode": "ext_2886003064",
+   "endNode": "ext_12880179673",
+   "type": "outdoor",
+   "distance": "24.49",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_217",
+   "startNode": "ext_12880179673",
+   "endNode": "ext_12880179674",
+   "type": "outdoor",
+   "distance": "31.31",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_218",
+   "startNode": "ext_9496483235",
+   "endNode": "ext_9496483238",
+   "type": "outdoor",
+   "distance": "63.02",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_219",
+   "startNode": "ext_12880179674",
+   "endNode": "ext_12525162432",
+   "type": "outdoor",
+   "distance": "93.00",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_220",
+   "startNode": "ext_12525162432",
+   "endNode": "ext_12525162433",
+   "type": "outdoor",
+   "distance": "35.15",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_221",
+   "startNode": "ext_12525162433",
+   "endNode": "ext_13304527363",
+   "type": "outdoor",
+   "distance": "60.38",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_222",
+   "startNode": "ext_13304527363",
+   "endNode": "ext_13304527364",
+   "type": "outdoor",
+   "distance": "25.88",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_223",
+   "startNode": "ext_13304527364",
+   "endNode": "ext_3139419527",
+   "type": "outdoor",
+   "distance": "12.55",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_224",
+   "startNode": "ext_14014964209",
+   "endNode": "ext_14014964211",
+   "type": "outdoor",
+   "distance": "29.54",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_225",
+   "startNode": "ext_14023041781",
+   "endNode": "ext_14023063207",
+   "type": "outdoor",
+   "distance": "15.99",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_226",
+   "startNode": "ext_14023041781",
+   "endNode": "ext_14023041799",
+   "type": "outdoor",
+   "distance": "17.92",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_227",
+   "startNode": "ext_14023041781",
+   "endNode": "ext_14023063211",
+   "type": "outdoor",
+   "distance": "8.71",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_228",
+   "startNode": "ext_14023063207",
+   "endNode": "ext_2920343872",
+   "type": "outdoor",
+   "distance": "6.97",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_229",
+   "startNode": "ext_14023063207",
+   "endNode": "ext_14023063204",
+   "type": "outdoor",
+   "distance": "24.55",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_230",
+   "startNode": "ext_14023063207",
+   "endNode": "ext_14023063219",
+   "type": "outdoor",
+   "distance": "20.14",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_231",
+   "startNode": "ext_14023063219",
+   "endNode": "ext_14023063211",
+   "type": "outdoor",
+   "distance": "23.73",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_232",
+   "startNode": "ext_14023063204",
+   "endNode": "ext_14023041799",
+   "type": "outdoor",
+   "distance": "3.85",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_233",
+   "startNode": "ext_14023063211",
+   "endNode": "ext_14023041800",
+   "type": "outdoor",
+   "distance": "71.60",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_234",
+   "startNode": "ext_4574322564",
+   "endNode": "ext_4574322565",
+   "type": "outdoor",
+   "distance": "7.94",
+   "isPmr": false
+  },
+  {
+   "id": "ext_path_235",
+   "startNode": "ext_4574322565",
+   "endNode": "ext_4574322566",
+   "type": "outdoor",
+   "distance": "4.16",
+   "isPmr": false
+  },
+  {
+   "id": "ext_path_236",
+   "startNode": "ext_4574322566",
+   "endNode": "ext_4574322567",
+   "type": "outdoor",
+   "distance": "6.82",
+   "isPmr": false
+  },
+  {
+   "id": "ext_path_237",
+   "startNode": "ext_4574322567",
+   "endNode": "ext_4574322572",
+   "type": "outdoor",
+   "distance": "19.96",
+   "isPmr": false
+  },
+  {
+   "id": "ext_path_238",
+   "startNode": "ext_4574322573",
+   "endNode": "ext_4574322575",
+   "type": "outdoor",
+   "distance": "15.53",
+   "isPmr": false
+  },
+  {
+   "id": "ext_path_239",
+   "startNode": "ext_4574322575",
+   "endNode": "ext_4574322578",
+   "type": "outdoor",
+   "distance": "28.52",
+   "isPmr": false
+  },
+  {
+   "id": "ext_path_240",
+   "startNode": "node_1776212471151",
+   "endNode": "ext_2934344005",
+   "type": "outdoor",
+   "distance": "10.45",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_241",
+   "startNode": "node_1776212511899",
+   "endNode": "ext_554250873",
+   "type": "outdoor",
+   "distance": "24.33",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_242",
+   "startNode": "node_1776212528247",
+   "endNode": "ext_554250873",
+   "type": "outdoor",
+   "distance": "12.17",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_243",
+   "startNode": "node_1776212487968",
+   "endNode": "ext_2954078455",
+   "type": "outdoor",
+   "distance": "6.82",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_244",
+   "startNode": "pav_a",
+   "endNode": "ext_2934344008",
+   "type": "outdoor",
+   "distance": "2.00",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_245",
+   "startNode": "pav_b",
+   "endNode": "ext_4199164187",
+   "type": "outdoor",
+   "distance": "4.40",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_246",
+   "startNode": "pav_f",
+   "endNode": "ext_2920343848",
+   "type": "outdoor",
+   "distance": "3.70",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_247",
+   "startNode": "pav_g",
+   "endNode": "ext_9496483241",
+   "type": "outdoor",
+   "distance": "2.55",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_248",
+   "startNode": "pav_k",
+   "endNode": "ext_2934344004",
+   "type": "outdoor",
+   "distance": "12.39",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_249",
+   "startNode": "pav_m",
+   "endNode": "ext_2920343857",
+   "type": "outdoor",
+   "distance": "5.11",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_250",
+   "startNode": "pav_r",
+   "endNode": "ext_10880772259",
+   "type": "outdoor",
+   "distance": "16.85",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_251",
+   "startNode": "pav_s",
+   "endNode": "ext_2920343870",
+   "type": "outdoor",
+   "distance": "6.38",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_252",
+   "startNode": "pav_t",
+   "endNode": "ext_2229182243",
+   "type": "outdoor",
+   "distance": "15.80",
+   "isPmr": true
+  },
+  {
+   "id": "ext_path_253",
+   "startNode": "pav_u",
+   "endNode": "ext_2889709648",
+   "type": "outdoor",
+   "distance": "8.03",
+   "isPmr": true
+  }
+ ]
+}

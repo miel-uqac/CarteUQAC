@@ -11,11 +11,17 @@
   "scripts": {
     "start": "python3 -m http.server 8000",
     "test": "node --test tests/*.test.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "e2e": "node scripts/e2e-parcours.mjs",
+    "plans:couleur": "node scripts/colorier-plans.mjs",
+    "plans:optimiser": "node scripts/optimiser-plans.mjs",
+    "precache": "node scripts/gen-precache.mjs",
+    "precache:check": "node scripts/gen-precache.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
-    "globals": "^17.15.0"
+    "globals": "^17.15.0",
+    "svgo": "^4.1.0"
   }
 }

@@ -24,21 +24,37 @@
  * demandant aux contrôleurs de les recréer sur la carte Leaflet et de 
  * les injecter dans l'état global.
  * 4. Rendu : Une fois le graphe entièrement chargé en arrière-plan, elle 
- * appelle `filterMapElements` pour nettoyer visuellement la carte et 
- * n'afficher que l'étage par défaut, cachant l'intégralité du réseau 
- * (back-end cartographique) à l'utilisateur final.
+ * rend la main à main.js : les nœuds ne sont jamais ajoutés à la carte,
+ * seuls la sélection et le trajet y sont dessinés (routeLayer.js).
  **/
 
 import * as NodeCtrl from './nodeController.js';
 import * as PathCtrl from './pathController.js';
 import * as UI from '../views/ui.js';
 import { state } from '../state.js';
-import { filterMapElements } from '../map.js';
 
-export async function loadGraphData() {
+// Extérieur du campus et pavillons sans plan (graph/exterieur.json, généré depuis OpenStreetMap). Il complète le graphe
+// de l'équipe sans le modifier : s'il manque ou est illisible, l'application garde le graphe intérieur seul.
+async function loadOutdoorData() {
+    try {
+        const response = await fetch('../graph/exterieur.json', { cache: 'no-store' });
+        if (!response.ok) return {};
+        const data = await response.json();
+        return Array.isArray(data.nodes) && Array.isArray(data.paths) ? data : {};
+    } catch (error) {
+        console.warn("Extérieur du campus indisponible (graph/exterieur.json) :", error);
+        return {};
+    }
+}
+
+export async function loadGraphData(onRetry) {
     // Indicateur de chargement tant que la recherche n'est pas prête
     UI.showLoadingIndicator();
     UI.hideDataError();
+    // Nouvelle tentative : on repart de zéro pour ne jamais dupliquer les lieux ou les chemins
+    state.nodes.length = 0;
+    state.paths.length = 0;
+    state.dataReady = false;
 
     try {
         // Chemin vers graph.json
@@ -49,22 +65,17 @@ export async function loadGraphData() {
         }
 
         const data = await response.json();
+        const outdoor = await loadOutdoorData();
 
-        // On dessine tous les nœuds
-        if (data.nodes) {
-            data.nodes.forEach(nodeData => NodeCtrl.renderNode(nodeData));
-        }
+        // On dessine tous les nœuds (graphe de l'équipe, puis extérieur du campus)
+        [data, outdoor].forEach(part => (part.nodes || []).forEach(nodeData => NodeCtrl.renderNode(nodeData)));
 
         // Ensuite on dessine les chemins
-        if (data.paths) {
-            data.paths.forEach(pathData => PathCtrl.renderPath(pathData));
-        }
-
-        // On filtre pour n'afficher que le RDC au chargement
-        filterMapElements(state.currentFloor);
+        [data, outdoor].forEach(part => (part.paths || []).forEach(pathData => PathCtrl.renderPath(pathData)));
 
         state.dataReady = true;
         UI.hideLoadingIndicator();
+        return true;
 
     } catch (error) {
         console.error("Impossible de charger le fichier graph.json :", error);
@@ -73,7 +84,8 @@ export async function loadGraphData() {
         // Message + bouton « Réessayer » au lieu d'une carte vide
         UI.showDataError(
             "Impossible de charger les données du campus. Vérifiez votre connexion.",
-            () => loadGraphData()
+            () => (onRetry ? onRetry() : loadGraphData())
         );
+        return false;
     }
 }

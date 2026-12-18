@@ -26,7 +26,6 @@
  * sera pris en charge ultérieurement par `filterMapElements` dans `map.js`.
  **/
 
-import { map } from '../map.js';
 import { CONFIG } from '../config.js';
 import { state } from '../state.js';
 

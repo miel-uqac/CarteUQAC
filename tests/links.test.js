@@ -13,7 +13,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseDestinationParams, findNodeByName, buildDestinationUrl } from '../shared/js/links.js';
+import { parseDestinationParams, parseActionParam, findNodeByName, buildDestinationUrl } from '../shared/js/links.js';
 
 // Crée un nœud au format graph.json ; "extra" écrase les champs par défaut
 function node(name, extra = {}) {
@@ -67,4 +67,13 @@ test('buildDestinationUrl encode les noms et omet les paramètres absents', () =
 test('buildDestinationUrl et parseDestinationParams sont inverses', () => {
     const url = buildDestinationUrl('http://localhost:8000/communaute/', { depuis: 'Entrée Est', vers: 'L\'Escale' });
     assert.deepEqual(parseDestinationParams(new URL(url).search), { depuis: 'Entrée Est', vers: 'L\'Escale' });
+});
+
+test('parseActionParam accepte seulement les actions des raccourcis', () => {
+    assert.equal(parseActionParam('?action=toilettes'), 'toilettes');
+    assert.equal(parseActionParam('?action=ASCENSEUR'), 'ascenseur');
+    assert.equal(parseActionParam('?action=reprendre&x=1'), 'reprendre');
+    assert.equal(parseActionParam('?action=supprimer'), null);
+    assert.equal(parseActionParam('?vers=P1-1'), null);
+    assert.equal(parseActionParam(undefined), null);
 });

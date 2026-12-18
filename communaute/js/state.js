@@ -2,39 +2,51 @@
  * ====================================================================
  * APPLICATION : OùQAC - Panel Communauté
  * FICHIER : state.js
- * RÔLE : Gestionnaire d'État (Single Source of Truth)
+ * RÔLE : Gestionnaire d'État central
  * ====================================================================
- * * DESCRIPTION :
- * Ce fichier centralise la "mémoire vive" de l'application utilisateur.
- * Contrairement à l'Admin, il stocke non seulement les données du campus,
- * mais aussi les paramètres dynamiques liés au trajet et au guidage.
- * * STRUCTURE DE L'ÉTAT :
- * - Données Globales : Collections des nœuds, chemins et étage actuel.
- * - Contexte de Recherche : Cible isolée (targetNode) lors d'une recherche.
- * - Données d'Itinéraire : Points de départ (startNode) et d'arrivée (endNode).
- * - Cache de Navigation : Tableaux des identifiants (nodes/paths) formant
- * le chemin actif calculé par l'algorithme de pathfinding.
- * - Préférences Utilisateur : Paramètres d'accessibilité (PMR) et 
- * préférences d'environnement (Indoor/Outdoor).
- * * NOTE : Tous les contrôleurs importent cet objet pour lire ou 
- * modifier la donnée en temps réel.
- * ====================================================================
- */
+ **/
 
 export const state = {
+    // Données du graphe
     nodes: [],
     paths: [],
-    currentFloor: "0",
+    dataReady: false,
+
+    // Niveau affiché et pavillon courant (id de SHARED_CONFIG.BUILDINGS)
+    currentFloor: '0',
+    currentBuilding: 'pp',
+
+    // Écran actif : home, place, origin, preview, guide, lost, arrived (voir flow.js)
+    screen: 'home',
+    // D'où l'on est arrivé dans "D'où pars-tu ?" : new, change, lost
+    originMode: 'new',
+    // Arrêt intermédiaire : endNode est alors l'arrêt, finalNode la destination finale
+    finalNode: null,
+
+    // Trajet en cours mis de côté pendant la recherche d'un nouveau départ ({ startNode, stepIndex, noStairs })
+    previousTrip: null,
+
+    // Lieu visé (fiche)
     targetNode: null,
-    dataReady: false, // true quand graph.json est chargé et la recherche fonctionnelle
-    
-    // Variables pour l'itinéraire
+
+    // Itinéraire préparé / actif
     startNode: null,
     endNode: null,
-    activeRouteNodes: [], // Contiendra les  nœuds du chemin
-    activeRoutePaths: [],  // Contiendra les paths du chemin
+    activeRouteNodes: [], // ids
+    activeRoutePaths: [], // polylines
 
-    // Préférences de l'itinéraire
-    routePrefPmr: false,           // false = marche, true = fauteuil
-    routePrefEnvironment: 'indoor' // 'indoor' ou 'outdoor'
+    // Résultat du routeController (nodes/paths bruts)
+    activeRoute: null,
+
+    // Étapes groupées pour le guidage et l'aperçu
+    groupedSteps: [],
+    stepIndex: 0,
+
+    // Recherche de l'accueil, mémorisée pour que Retour la retrouve telle quelle
+    searchSnapshot: { query: '', scrollTop: 0 },
+
+    // Préférences utilisateur
+    routePrefPmr: false,            // lu par le routeController et par le pilote de tests (= noStairs)
+    routePrefEnvironment: 'indoor',
+    noStairs: false
 };

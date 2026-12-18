@@ -197,3 +197,14 @@ Vérifications faites lors de l'implémentation (serveur `python3 -m http.server
 - Pas de fond de carte OpenStreetMap hors ligne.
 - La mise à jour est silencieuse : aucun message « nouvelle version disponible ».
 - Un plan SVG modifié n'est pris en compte qu'après incrémentation de `CACHE_VERSION`.
+
+## Cache et mises à jour (refonte round 2)
+
+- `communaute/precache.js` est GÉNÉRÉ (`npm run precache`) : liste complète des fichiers (modules suivis depuis `main.js`,
+  plans de `SHARED_CONFIG.PLANS`, `graph.json`, CDN) et version = empreinte SHA-256 de leur contenu. `npm test` échoue s'il est périmé.
+- Une version = un cache `ouqac-<empreinte>`. L'installation échoue si un seul fichier manque : une version déjà active
+  (complète) n'est jamais remplacée par une version incomplète. « Réessayer » relance l'installation et ne retélécharge que le manquant.
+- Une version complète attend ; elle ne s'active que sur message de la page (`skip-waiting`), jamais en plein guidage :
+  la bannière dit « appliquée à la fin du trajet ». Tout (graphe, plans, scripts) sort du cache de la version : pas de mélange.
+- Développement : ajouter `?nosw=1` à l'adresse pour couper le service worker (et vider ses caches), sinon relancer `npm run precache` après chaque modification.
+- Hors précache : les tuiles OpenStreetMap passent par le réseau (fond de carte absent hors ligne, plans présents).

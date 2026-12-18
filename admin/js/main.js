@@ -220,7 +220,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     // D4 : priorité au graphe du dépôt (graph.json), fallback sur le cache local
     try {
         await IOCtrl.loadFromRepo();
-        console.log("Graphe du dépôt chargé au démarrage.");
     } catch (err) {
         console.warn("Pas de graphe du dépôt, fallback localStorage :", err.message);
         const dataLoaded = IOCtrl.loadFromLocalStorage();
