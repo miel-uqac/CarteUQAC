@@ -169,6 +169,19 @@ export function loadFromLocalStorage() {
 
     try {
         const data = JSON.parse(dataStr);
+
+        // Schéma versionné : un cache d'une autre version (ou sans version)
+        // est écarté et effacé, pour ne pas réinjecter d'anciennes données.
+        const schemaVersion = data && data.metadata ? data.metadata.schemaVersion : undefined;
+        if (schemaVersion !== 2) {
+            localStorage.removeItem('ouqac_map_data');
+            console.warn(`Cache local ignoré : schéma ${schemaVersion ?? 'absent'} ≠ 2. Cache effacé.`);
+            UI.showAdminNotice(
+                `Le cache local (schéma ${schemaVersion ?? 'absent'}) a été effacé : rechargez le graphe du dépôt.`
+            );
+            return false;
+        }
+
         buildGraphFromData(data);
         return true;
 

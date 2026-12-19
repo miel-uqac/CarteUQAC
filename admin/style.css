@@ -102,6 +102,16 @@ body, html {
     /* On désactive les transitions pour éviter les lags au zoom */
     transition: none !important;
 }
+/* --- Bandeau d'avertissement (cache obsolète, etc.) --- */
+.admin-notice {
+    background-color: #fff3cd;
+    border: 1px solid #f0c36d;
+    color: #7a5b00;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px;
+    font-size: 0.9rem;
+}
 
 /*------------------------*/
 /*----- Accessibilité ----*/
