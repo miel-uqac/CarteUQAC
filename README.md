@@ -19,6 +19,14 @@ OùQAC est une **Progressive Web App (PWA)** fonctionnant entièrement côté cl
 
 👉 **[Ouvrir l'Application](https://miel-uqac.github.io/OuQAC/)**
 
+### Version du projet libre 8WEB101 (automne 2026)
+
+Le lien ci-dessus sert la branche `main`, c'est-à-dire la version d'origine. Les améliorations de l'équipe du projet libre vivent sur la branche `projet-libre-8web101`, publiée sur un fork :
+
+👉 **[Ouvrir la version du projet libre](https://maleaubsn.github.io/OuQAC/)** : [panel communauté](https://maleaubsn.github.io/OuQAC/communaute/) et [panel administrateur](https://maleaubsn.github.io/OuQAC/admin/)
+
+Ce fork ([MaleauBSN/OuQAC](https://github.com/MaleauBSN/OuQAC)) se resynchronise automatiquement avec ce dépôt toutes les heures environ : il affiche toujours le dernier état de `projet-libre-8web101`, sans modification propre.
+
 *Astuce : Sur iOS/Android, ouvrez le panel communauté dans Safari/Chrome et choisissez "Ajouter à l'écran d'accueil" pour profiter d'une expérience plein écran native.*
 
 ---
